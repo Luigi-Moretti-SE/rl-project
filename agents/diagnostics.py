@@ -11,12 +11,30 @@ from env.dino import OBSERVATION_SCALES, Action, DinoConfig, DinoEnv, Obstacle
 from .base import PolicyFn
 
 
+def _decode_obs_features(observation: np.ndarray) -> dict[str, float]:
+    """Decode softsign-normalized 11-feature observation back to world units."""
+    obs = np.asarray(observation, dtype=np.float64)
+    denom = np.maximum(1.0 - np.abs(obs), 1e-6)
+    values = OBSERVATION_SCALES.astype(np.float64) * obs / denom
+    return {
+        "height": float(values[0]),
+        "velocity": float(values[1]),
+        "speed": float(values[2]),
+        "gap1": float(values[3]),
+        "bottom1": float(values[4]),
+        "width1": float(values[5]),
+        "height1": float(values[6]),
+        "gap2": float(values[7]),
+        "bottom2": float(values[8]),
+        "width2": float(values[9]),
+        "height2": float(values[10]),
+    }
+
+
 def _decode_height_velocity(observation: np.ndarray) -> tuple[int, int]:
     """Decode integer feet height and vertical velocity from softsign features."""
-    encoded = observation[:2]
-    denom = np.maximum(1.0 - np.abs(encoded), 1e-6)
-    values = OBSERVATION_SCALES[:2] * encoded / denom
-    return int(round(float(values[0]))), int(round(float(values[1])))
+    decoded = _decode_obs_features(observation)
+    return int(round(decoded["height"])), int(round(decoded["velocity"]))
 
 
 def classify_crash(
@@ -44,6 +62,48 @@ def classify_crash(
     ):
         return "late_jump"
     return "other_collision"
+
+
+class CrashStateTracker:
+    """Track obstacle-clearing airborne transitions across ticks for crash tagging."""
+
+    def __init__(self) -> None:
+        self.airborne_cleared_prev = False
+        self.ticks_since_prev_landed: int | None = None
+        self.prev_cleared = 0
+
+    def classify_terminal(
+        self,
+        *,
+        crash_type: str | None,
+        height: int,
+        velocity: int,
+        last_action: Action,
+    ) -> str | None:
+        return classify_crash(
+            crash_type=crash_type,
+            height=height,
+            velocity=velocity,
+            last_action=last_action,
+            airborne_cleared_prev=self.airborne_cleared_prev,
+            ticks_since_prev_landed=self.ticks_since_prev_landed,
+        )
+
+    def update_alive(self, cleared: int, on_ground: bool) -> None:
+        if cleared > self.prev_cleared:
+            if not on_ground:
+                self.airborne_cleared_prev = True
+                self.ticks_since_prev_landed = None
+            else:
+                self.airborne_cleared_prev = False
+                self.ticks_since_prev_landed = 0
+            self.prev_cleared = cleared
+        elif on_ground:
+            if self.airborne_cleared_prev:
+                self.airborne_cleared_prev = False
+                self.ticks_since_prev_landed = 0
+            elif self.ticks_since_prev_landed is not None:
+                self.ticks_since_prev_landed += 1
 
 
 def evaluate_policy(
@@ -75,14 +135,10 @@ def evaluate_policy(
 
             obs, _ = env.reset(seed=int(course_seed), options=options)
             saw_missing_second = bool(np.all(obs[7:11] == 0.0))
-            airborne_cleared_prev = False
-            ticks_since_prev_landed: int | None = None
-            prev_cleared = 0
-            last_action = Action.RUN
+            tracker = CrashStateTracker()
 
             while True:
                 action = Action(int(policy(obs)))
-                last_action = action
                 next_obs, _, terminated, truncated, info = env.step(int(action))
                 if not (terminated or truncated) and np.all(next_obs[7:11] == 0.0):
                     saw_missing_second = True
@@ -93,13 +149,11 @@ def evaluate_policy(
                 crash_type = info["crash_type"]
 
                 if terminated:
-                    crash_tag = classify_crash(
+                    crash_tag = tracker.classify_terminal(
                         crash_type=crash_type,
                         height=height,
                         velocity=velocity,
-                        last_action=last_action,
-                        airborne_cleared_prev=airborne_cleared_prev,
-                        ticks_since_prev_landed=ticks_since_prev_landed,
+                        last_action=action,
                     )
                     prev_obstacle = (
                         env._course[cleared - 1].kind if cleared > 0 else "none"
@@ -139,21 +193,7 @@ def evaluate_policy(
                     )
                     break
 
-                if cleared > prev_cleared:
-                    if not on_ground:
-                        airborne_cleared_prev = True
-                        ticks_since_prev_landed = None
-                    else:
-                        airborne_cleared_prev = False
-                        ticks_since_prev_landed = 0
-                    prev_cleared = cleared
-                elif on_ground:
-                    if airborne_cleared_prev:
-                        airborne_cleared_prev = False
-                        ticks_since_prev_landed = 0
-                    elif ticks_since_prev_landed is not None:
-                        ticks_since_prev_landed += 1
-
+                tracker.update_alive(cleared=cleared, on_ground=on_ground)
                 obs = next_obs
 
             if saw_missing_second:
