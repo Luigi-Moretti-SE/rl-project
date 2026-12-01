@@ -113,3 +113,23 @@ Following `PROJECT_PLAN.md`, the team adopted the custom deterministic Gymnasium
   - `CrashStateTracker` keeps `evaluate_policy` and `record_episode` 100% consistent on `prev_obstacle` and `crash_tag`.
   - `replay.py` compares any two policies (`heuristic`, `random[:seed]`, or `.pt` checkpoint paths) on matched seeds/speeds, prints side-by-side crash tables + per-tick Q-values (`[Q(RUN), Q(JUMP), Q(DUCK)]`), and exports headless `.png` filmstrips, `.gif` animations, and `summary_*.json`.
   - Pilot check (`timing_policy` vs 50k `dqn_nominal_seed0_best` on 20 `pilot_dev` seeds @ `1.00×`): `timing_policy` reached `351.8 ± 175.7` (all 20 crashes were `late_jump` on `thorn`), whereas the 50k DQN pilot (`94.0 ± 100.7`) crashed 12× from `jumped_into_soarer` and 8× `other_collision` (e.g., Seed `2011`, tick 34: airborne over a `glider` with `Q(DUCK)` negative, landing onto it at tick 34 instead of fast-falling).
+
+---
+
+## 6. Step 3 Full 300k-Tick Nominal & Varied Pilot Study (2026-11-27)
+
+- **Wall-Clock Performance (`num_threads=1`, 50-seed `dev` eval every `25,000` ticks):**
+  - `Nominal DQN 300k` (`seed=0`): **`327.3s` (`5m 27s`, `917 sps`)**; peaked at **`1113.9 ± 325.9`** (`12.0%` cap rate) at step `275,000` before dropping to `176.7 ± 187.2` at step `300,000`.
+  - `Varied DQN 300k` (`seed=0`): **`365.0s` (`6m 05s`, `822 sps`)**; climbed to its peak of **`821.6 ± 400.2`** (`10.0%` cap rate) at step `300,000` (`518.7` at `275k`).
+- **50-Seed `pilot_dev` Comparison Across Speed Shifts (`best.pt` checkpoints):**
+
+| Policy | `1.00×` Mean ± Std (Cap%) | `1.15×` Mean ± Std (Cap%) | `1.25×` Mean ± Std (Cap%) | Dominant Crash Tags (`1.00× → 1.25×`) |
+| --- | --- | --- | --- | --- |
+| `timing_policy` | `340.1 ± 182.7` (`0.0%`) | `332.9 ± 193.5` (`0.0%`) | `304.8 ± 197.6` (`0.0%`) | `late_jump` (`48 → 32`), `second_obstacle_landing` (`2 → 18`) |
+| `Nominal DQN 300k` (`275k` best) | **`1113.9 ± 325.9`** (`12.0%`) | **`900.8 ± 175.9`** (`0.0%`) | **`707.4 ± 135.4`** (`0.0%`) | `second_obstacle_landing` (`24 → 25`), `late_jump` (`18 → 23`) |
+| `Varied DQN 300k` (`300k` best) | **`821.6 ± 400.2`** (`10.0%`) | **`729.8 ± 304.3`** (`0.0%`) | **`702.3 ± 235.5`** (`0.0%`) | `second_obstacle_landing` (`31 → 47`), mostly `* -> glider` |
+
+- **Key Takeaways for Milestone 2 Tuning (`Nov 30 – Dec 4`):**
+  1. **Large headroom over heuristic:** Un-tuned Double DQN already exceeds `timing_policy` by **2.3×–3.3×** across all speeds (`702–1,114` vs. `305–340` ticks).
+  2. **Non-monotonic late training requires stabilization & `best.pt` selection:** `Nominal DQN` swung from `1,113.9` (`275k`) down to `176.7` (`300k`), and `Varied DQN` oscillated mid-run (`308.3` at `75k` → `28.2` at `125k` → `821.6` at `300k`). Test gentler learning-rate schedules / cosine decay, Polyak soft target updates (`tau < 1`), or smaller `lr` (`1e-4` vs `3e-4`) during `dev` tuning, and clarify with the team whether `eval/` evaluates `best.pt` (checkpoint selected on `dev`) vs `final.pt`.
+  3. **Speed-shift degradation signature:** `Varied DQN` dropped only `14.5%` from `1.00×` to `1.25×` (`821.6 → 702.3`), vs. `Nominal DQN` dropping `36.5%` (`1113.9 → 707.4`), but `Varied` suffered `47/50` `second_obstacle_landing` crashes at `1.25×` (e.g., Seed `2033` @ `1.25×`, tick `254–255`: initiating mid-air `DUCK` too late over `glider`).
