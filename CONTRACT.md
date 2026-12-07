@@ -59,6 +59,10 @@ Member 1 freezes disjoint course seeds and held-out obstacle sequences in `split
 ```
 
 Notes:
+- **Frozen 2026-12-07.** The manifest exists and passes `python -m splits.freeze`, which checks disjointness, fingerprints, the held-out-pair exclusion, the obstacle-lookahead length and playability. The results are in `splits/verification.json`. Do not edit the manifest by hand.
+- Seeds: `train_seeds` `10000–10999`, `dev_seeds` `2000–2049`, `eval_nominal_seeds` `3000–3049`, `eval_sequence_courses` `9000–9049`.
+- Train, dev and eval-nominal courses are rebuilt from seeds with `build_filtered_course(..., max_speed_multiplier=1.25)`, so all three **exclude** the held-out transitions. The manifest also stores `nominal_config`, `varied_bounds`, `fingerprints` and the sequence-generator `transition_matrix`.
+- `eval_sequence_courses` keep nominal obstacle frequencies, and about 50% of their transitions are held-out pairs (see LEARNINGS.md §7).
 - `dev_seeds`: 50 seeds.
 - `eval_nominal_seeds`: 50 shared seeds reused across `held_out_nominal` (`1.0×`), `speed_1.15x`, and `speed_1.25x`.
 - `eval_sequence_courses`: every course must span past `1500 * 10.0 * 1.25 + 19 = 18,769` units so `obs[7:11]` never drops to `[0, 0, 0, 0]` mid-episode.
@@ -94,8 +98,12 @@ Logged every `25,000` environment ticks up to `300,000`:
 }
 ```
 
+Compute each checkpoint entry with `eval.evaluate_dev_checkpoint(policy, step=step, wall_time_sec=elapsed)`, which scores it on the frozen dev courses.
+
 ### B. Final Evaluation Log (`<algo>_<regime>_seed<N>_eval.json`)
-Produced by running a frozen policy on the shared `eval/` harness across the four suites (`held_out_nominal`, `speed_1.15x`, `speed_1.25x`, `held_out_sequences`):
+Produced by running a frozen policy on the shared `eval/` harness across the four suites (`held_out_nominal`, `speed_1.15x`, `speed_1.25x`, `held_out_sequences`), via `python evaluate.py <dqn|ppo>:<ckpt.pt> --regime <r> --train-seed <N>` or `eval.evaluate_final(...)`. Each log also carries the following fields, which the example below omits:
+- Top level: `schema_version`, `checkpoint`, `manifest_sha256` and `versions`.
+- Each suite: `split`, `speed_multiplier`, `n_episodes`, `median_survival_ticks`, `mean_cleared_obstacles`, `wall_time_sec`, and `transition_outcomes` (`held_out`, `seen` and `by_pair`, each giving `encountered`, `crashed` and `crash_rate`).
 
 ```json
 {

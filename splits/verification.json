@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "sizes": {
+    "train": 1000,
+    "dev": 50,
+    "eval_nominal": 50,
+    "held_out_sequences": 50
+  },
+  "disjoint": true,
+  "fingerprints_match": true,
+  "held_out_transitions_absent_from": [
+    "train",
+    "dev",
+    "eval_nominal"
+  ],
+  "two_obstacles_ahead_at_1.25x": true,
+  "sequence_suite": {
+    "held_out_transition_share": 0.5015884221673138,
+    "kind_frequencies": {
+      "rock": 0.39783065080475855,
+      "thorn": 0.1898180545836249,
+      "skimmer": 0.10181945416375088,
+      "glider": 0.20608817354793563,
+      "soarer": 0.10444366689993002
+    },
+    "eval_nominal_kind_frequencies": {
+      "rock": 0.3738415806959259,
+      "thorn": 0.2141982864137087,
+      "skimmer": 0.13603776884070642,
+      "glider": 0.1701346389228886,
+      "soarer": 0.10578772512677041
+    },
+    "nominal_weights": {
+      "rock": 0.4,
+      "thorn": 0.2,
+      "skimmer": 0.1,
+      "glider": 0.2,
+      "soarer": 0.1
+    },
+    "courses_per_held_out_pair": {
+      "rock->glider": 50,
+      "thorn->rock": 50,
+      "skimmer->thorn": 50,
+      "glider->soarer": 50
+    }
+  },
+  "playability": {
+    "train": {
+      "speeds": [
+        1.25
+      ],
+      "courses": 1000,
+      "all_playable": true
+    },
+    "dev": {
+      "speeds": [
+        1.0,
+        1.25
+      ],
+      "courses": 50,
+      "all_playable": true
+    },
+    "eval_nominal": {
+      "speeds": [
+        1.0,
+        1.15,
+        1.25
+      ],
+      "courses": 50,
+      "all_playable": true
+    },
+    "held_out_sequences": {
+      "speeds": [
+        1.0,
+        1.25
+      ],
+      "courses": 50,
+      "all_playable": true
+    }
+  },
+  "varied_spot_check": {
+    "episodes": 200,
+    "playable_at_1.25x": 200,
+    "failures": []
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.4.6",
+    "gymnasium": "1.4.0"
+  },
+  "wall_time_sec": 29.2
+}
