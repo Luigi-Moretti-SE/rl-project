@@ -133,3 +133,24 @@ Following `PROJECT_PLAN.md`, the team adopted the custom deterministic Gymnasium
   1. **Large headroom over heuristic:** Un-tuned Double DQN already exceeds `timing_policy` by **2.3×–3.3×** across all speeds (`702–1,114` vs. `305–340` ticks).
   2. **Non-monotonic late training requires stabilization & `best.pt` selection:** `Nominal DQN` swung from `1,113.9` (`275k`) down to `176.7` (`300k`), and `Varied DQN` oscillated mid-run (`308.3` at `75k` → `28.2` at `125k` → `821.6` at `300k`). Test gentler learning-rate schedules / cosine decay, Polyak soft target updates (`tau < 1`), or smaller `lr` (`1e-4` vs `3e-4`) during `dev` tuning, and clarify with the team whether `eval/` evaluates `best.pt` (checkpoint selected on `dev`) vs `final.pt`.
   3. **Speed-shift degradation signature:** `Varied DQN` dropped only `14.5%` from `1.00×` to `1.25×` (`821.6 → 702.3`), vs. `Nominal DQN` dropping `36.5%` (`1113.9 → 707.4`), but `Varied` suffered `47/50` `second_obstacle_landing` crashes at `1.25×` (e.g., Seed `2033` @ `1.25×`, tick `254–255`: initiating mid-air `DUCK` too late over `glider`).
+
+---
+
+## 7. Frozen Splits & Shared Evaluator (Member 1, 2026-12-07)
+
+- **Frozen manifest (`splits/manifest.json`, `python -m splits.freeze`):**
+  - `train_seeds` `10000–10999` (1,000), `dev_seeds` `2000–2049`, `eval_nominal_seeds` `3000–3049`, `eval_sequence_courses` seeds `9000–9049` (stored as explicit obstacle lists). The train and dev ranges match the earlier pilot ranges, so the pilot numbers stay comparable, and `RegimeCourseSampler` now reads them from the manifest (`split_mode="dev"`).
+  - Train, dev and eval-nominal courses are all `build_filtered_course(seed, DinoConfig(), excluded_transitions=held_out, max_speed_multiplier=1.25)`. **Design decision:** `held_out_nominal` uses the *training* distribution (held-out pairs removed) so it measures new tracks only, and `held_out_sequences` isolates the effect of unseen transitions.
+  - Every course is playable (`is_course_playable`): train at `1.25×`, dev and sequences at `1.00×`/`1.25×`, and eval-nominal at `1.00×`/`1.15×`/`1.25×`. No seed needed replacing. A spot check of 200 `Varied` training episodes drawn from the frozen train seeds found all 200 playable at `1.25×`. `obs[7:11]` can never be all zeros before truncation, because `course[-2].right > max_speed × 1.25 × max_steps` holds for every course in every split.
+  - SHA-256 fingerprints of the train, dev and eval-nominal courses are stored in the manifest. `eval/` refuses to run if `build_filtered_course` or `DinoConfig` defaults drift from the frozen layouts.
+- **Held-out sequence generator (`splits.builder.sequence_transition_matrix`):** A Markov chain over obstacle kinds, built by Sinkhorn-balancing the i.i.d. flow `π_a·π_b`, with held-out pairs boosted (`boost≈9.17`). Its row and column sums both equal `π` (the nominal weights), so `π` is the stationary distribution. Across the 50 courses the obstacle frequencies are `rock .398 / thorn .190 / skimmer .102 / glider .206 / soarer .104` (nominal weights: `.4/.2/.1/.2/.1`), **50.2%** of transitions are held-out pairs, and every course contains all four pairs.
+- **Shared evaluator (`eval/`, `evaluate.py`):** Wraps `agents.diagnostics.evaluate_policy`, so crash tags and pair counts stay identical to `replay.py`. It also adds `median_survival_ticks` and `transition_outcomes`, which gives the crash rate per encountered transition, split into `held_out` and `seen` pairs. This is the direct test for the sequence suite. The evaluator raises an error if any episode emits `obs[7:11] = 0`.
+- **Baselines on the final suites (`results/eval/`):**
+
+| Policy | `held_out_nominal` | `speed_1.15x` | `speed_1.25x` | `held_out_sequences` | Held-out vs seen pair crash rate |
+| --- | --- | --- | --- | --- | --- |
+| `timing_policy` | `392.0 ± 281.7` | `336.0 ± 205.8` | `247.7 ± 167.0` | `356.6 ± 284.9` | `0.080` vs `0.073` |
+| `random:0` | `24.8 ± 1.7` | `22.8 ± 4.8` | `20.5 ± 5.1` | `26.3 ± 6.6` | — |
+
+  - The heuristic does not memorize transitions, so it shows no penalty on held-out pairs (`0.080` vs `0.073`), which is the expected control. Its crashes move from `late_jump` toward `second_obstacle_landing` as speed rises (`4 → 9 → 13` of 50).
+  - On the frozen (filtered) dev split the heuristic scores `413.0 ± 307.1`, against `340.1` on the earlier unfiltered `pilot_dev` courses. **`train_dqn.py` still scores dev checkpoints on unfiltered courses** (`evaluate_policy(dev_seeds, ...)` without `courses=`). Switch it to `eval.evaluate_dev_checkpoint` so `best.pt` selection uses the same dev courses as PPO.

@@ -35,6 +35,25 @@ env.close()
 
 Use `env.action_space.sample()` in place of `timing_policy(obs)` for a random policy. Seed the action space separately for repeatable random actions. Set `render_mode="rgb_array"` and call `env.render()` for a debug frame.
 
+## Course splits and shared evaluation
+
+`splits/manifest.json` freezes four disjoint course sets: 1,000 training seeds, 50 dev seeds, 50 final nominal seeds, and 50 explicit held-out obstacle-sequence courses. Train, dev and final nominal courses exclude the four held-out transitions. Every course was checked as playable, and every course is long enough that two obstacles stay visible until the time cap at 1.25×. `splits/verification.json` records the checks.
+
+```sh
+python -m splits.freeze             # re-verify the frozen manifest (about 30 s)
+python -m splits.freeze --rebuild   # rebuild it from scratch, only if the split rules change
+```
+
+Evaluate any frozen policy on the four final suites (`held_out_nominal`, `speed_1.15x`, `speed_1.25x`, `held_out_sequences`) with the shared harness. Each run writes `results/eval/<algo>_<regime>_seed<N>_eval.json`, using the schema in [CONTRACT.md](CONTRACT.md).
+
+```sh
+python evaluate.py heuristic
+python evaluate.py dqn:checkpoints/dqn_nominal_seed0/best.pt --regime nominal --train-seed 0
+python evaluate.py heuristic --suite dev
+```
+
+Training scripts should score dev checkpoints with `eval.evaluate_dev_checkpoint(policy, step=..., wall_time_sec=...)`, so DQN and PPO tune on the same 50 dev courses.
+
 ## Environment contract
 
 - Actions are run (`0`), jump (`1`), and duck (`2`). Ducking in the air speeds up the fall. Each step advances one tick.
