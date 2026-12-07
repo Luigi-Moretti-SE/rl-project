@@ -4,7 +4,7 @@
  "regime": "none",
  "train_seed": 0,
  "checkpoint": null,
- "manifest_sha256": "418bd84d17c035521c26113674d0e30af8825d7f2eea862fa496e2497e9b72ec",
+ "manifest_sha256": "8857b6754992c76cf6b83b1609f529908aff10da619c2237e1d87b24d23293db",
  "versions": {
   "python": "3.11.9",
   "numpy": "2.4.6",

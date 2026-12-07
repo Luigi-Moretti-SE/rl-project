@@ -120,9 +120,12 @@ def evaluate_dev_checkpoint(
 
 
 def _file_sha256(path: Path) -> str | None:
+    """Hash the parsed manifest so line-ending conversion by git does not change it."""
     if not path.is_file():
         return None
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
 
 def _versions() -> dict[str, str]:
