@@ -54,6 +54,20 @@ python evaluate.py heuristic --suite dev
 
 Training scripts should score dev checkpoints with `eval.evaluate_dev_checkpoint(policy, step=..., wall_time_sec=...)`, so DQN and PPO tune on the same 50 dev courses.
 
+## PPO pilot
+
+Train PPO for 25,000 ticks on the fixed training courses. Then load the best model and score it on the 50 dev courses.
+
+```sh
+python train_ppo.py --regime nominal --seed 0 --total-timesteps 25000 \
+  --output-dir runs/ppo_pilot --checkpoint-dir checkpoints/ppo_pilot
+python evaluate.py ppo:checkpoints/ppo_pilot/ppo_nominal_seed0/best.pt --suite dev
+```
+
+Use `--regime varied` for the Varied pilot. Its best model is in `checkpoints/ppo_pilot/ppo_varied_seed0/best.pt`.
+
+Each run saves the model with the highest dev score, the final model, and a `_dev.json` log with settings and scores. The defaults are 300,000 training ticks, rollouts of up to 2,000 ticks, and dev checks every 25,000 ticks.
+
 ## Environment contract
 
 - Actions are run (`0`), jump (`1`), and duck (`2`). Ducking in the air speeds up the fall. Each step advances one tick.

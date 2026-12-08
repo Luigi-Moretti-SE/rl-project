@@ -154,3 +154,17 @@ Following `PROJECT_PLAN.md`, the team adopted the custom deterministic Gymnasium
 
   - The heuristic does not memorize transitions, so it shows no penalty on held-out pairs (`0.080` vs `0.073`), which is the expected control. Its crashes move from `late_jump` toward `second_obstacle_landing` as speed rises (`4 → 9 → 13` of 50).
   - On the frozen (filtered) dev split the heuristic scores `413.0 ± 307.1`, against `340.1` on the earlier unfiltered `pilot_dev` courses. **`train_dqn.py` still scores dev checkpoints on unfiltered courses** (`evaluate_policy(dev_seeds, ...)` without `courses=`). Switch it to `eval.evaluate_dev_checkpoint` so `best.pt` selection uses the same dev courses as PPO.
+
+## 8. PPO pilot (2026-12-07)
+
+- PPO-Clip uses PyTorch, a shared actor–critic network, and `RegimeCourseSampler`. It samples actions during training and picks the most likely action on the 50 dev courses.
+- At the time limit, GAE uses the value of the final observation. The trace stops at each reset. Rollouts use up to 2,000 ticks and can end early so dev checks happen every 25,000 ticks.
+- With training seed 0, the starting model scored 26.2 ± 7.3 ticks. After 25,000 ticks, Nominal scored **34.4 ± 12.9** and Varied scored **42.0 ± 22.4**. The values show the mean and standard deviation across dev courses.
+- The saved models gave the same scores after loading. Logs are in `runs/ppo_pilot/` and models are in `checkpoints/ppo_pilot/`. We used Python 3.10.21, Gymnasium 1.4.0, NumPy 2.2.6, and PyTorch 2.14.1.
+
+## 9. PPO tuning and final runs (2026-12-08)
+
+- We tested `3e-4` and `1e-3` for 150,000 ticks with seed 5 in both regimes. The higher rate gave the best dev score in Nominal (228.2 vs 201.7) and Varied (236.5 vs 185.6).
+- The ten final runs used `--lr 1e-3`, seeds 0–4 in both regimes, and 300,000 ticks per run. Each final test used the model with the highest score on the 50 dev courses.
+- Each model ran on the four final suites with 50 courses each. Dev logs are in `results/dev/` and final logs are in `results/eval/`. Saved models are in the local `checkpoints/` folder.
+- On new nominal courses, survival was 522.3 ± 404.5 ticks for Nominal PPO and 526.5 ± 427.2 for Varied PPO. These are means and sample standard deviations across training seeds.

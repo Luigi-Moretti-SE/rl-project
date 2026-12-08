@@ -1,0 +1,2928 @@
+{
+ "schema_version": 1,
+ "algo": "ppo",
+ "regime": "nominal",
+ "train_seed": 4,
+ "checkpoint": "checkpoints/ppo_nominal_seed4/best.pt",
+ "manifest_sha256": "8857b6754992c76cf6b83b1609f529908aff10da619c2237e1d87b24d23293db",
+ "versions": {
+  "python": "3.10.21",
+  "numpy": "2.2.6",
+  "gymnasium": "1.4.0",
+  "torch": "2.14.1"
+ },
+ "suites": {
+  "held_out_nominal": {
+   "split": "eval_nominal",
+   "speed_multiplier": 1.0,
+   "n_episodes": 50,
+   "mean_survival_ticks": 1168.96,
+   "std_survival_ticks": 420.3054584465921,
+   "median_survival_ticks": 1292.0,
+   "cap_reach_rate": 0.28,
+   "mean_cleared_obstacles": 54.12,
+   "crash_counts_by_pair": {
+    "glider->glider": 1,
+    "glider->thorn": 3,
+    "none->glider": 1,
+    "none->thorn": 1,
+    "rock->rock": 4,
+    "rock->soarer": 2,
+    "rock->thorn": 9,
+    "skimmer->glider": 1,
+    "thorn->glider": 9,
+    "thorn->thorn": 5
+   },
+   "crash_tag_counts": {
+    "jumped_into_soarer": 2,
+    "late_jump": 5,
+    "other_collision": 3,
+    "second_obstacle_landing": 26
+   },
+   "transition_outcomes": {
+    "held_out": {
+     "encountered": 0,
+     "crashed": 0,
+     "crash_rate": null
+    },
+    "seen": {
+     "encountered": 2692,
+     "crashed": 34,
+     "crash_rate": 0.01263001485884101
+    },
+    "by_pair": {
+     "glider->glider": {
+      "encountered": 107,
+      "crashed": 1,
+      "crash_rate": 0.009345794392523364,
+      "held_out": false
+     },
+     "glider->rock": {
+      "encountered": 213,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "glider->skimmer": {
+      "encountered": 45,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "glider->thorn": {
+      "encountered": 92,
+      "crashed": 3,
+      "crash_rate": 0.03260869565217391,
+      "held_out": false
+     },
+     "rock->rock": {
+      "encountered": 476,
+      "crashed": 4,
+      "crash_rate": 0.008403361344537815,
+      "held_out": false
+     },
+     "rock->skimmer": {
+      "encountered": 159,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->soarer": {
+      "encountered": 125,
+      "crashed": 2,
+      "crash_rate": 0.016,
+      "held_out": false
+     },
+     "rock->thorn": {
+      "encountered": 252,
+      "crashed": 9,
+      "crash_rate": 0.03571428571428571,
+      "held_out": false
+     },
+     "skimmer->glider": {
+      "encountered": 93,
+      "crashed": 1,
+      "crash_rate": 0.010752688172043012,
+      "held_out": false
+     },
+     "skimmer->rock": {
+      "encountered": 189,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "skimmer->skimmer": {
+      "encountered": 42,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "skimmer->soarer": {
+      "encountered": 52,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->glider": {
+      "encountered": 53,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->rock": {
+      "encountered": 123,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->skimmer": {
+      "encountered": 33,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->soarer": {
+      "encountered": 24,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->thorn": {
+      "encountered": 51,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "thorn->glider": {
+      "encountered": 206,
+      "crashed": 9,
+      "crash_rate": 0.043689320388349516,
+      "held_out": false
+     },
+     "thorn->skimmer": {
+      "encountered": 99,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "thorn->soarer": {
+      "encountered": 83,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "thorn->thorn": {
+      "encountered": 175,
+      "crashed": 5,
+      "crash_rate": 0.02857142857142857,
+      "held_out": false
+     }
+    }
+   },
+   "wall_time_sec": 2.36,
+   "episodes": [
+    {
+     "course_seed": 3000,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 72,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3001,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1260,
+     "truncated": false,
+     "cleared_obstacles": 57,
+     "distance": 9716.005000000003,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3002,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1362,
+     "truncated": false,
+     "cleared_obstacles": 64,
+     "distance": 10734.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3003,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 98,
+     "truncated": false,
+     "cleared_obstacles": 2,
+     "distance": 561.4784999999991,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 3004,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1378,
+     "truncated": false,
+     "cleared_obstacles": 63,
+     "distance": 10894.892500000009,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3005,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 396,
+     "truncated": false,
+     "cleared_obstacles": 14,
+     "distance": 2458.620999999987,
+     "crash_type": "thorn",
+     "prev_obstacle": "glider",
+     "crash_tag": "late_jump"
+    },
+    {
+     "course_seed": 3006,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1339,
+     "truncated": false,
+     "cleared_obstacles": 61,
+     "distance": 10504.892500000009,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3007,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1243,
+     "truncated": false,
+     "cleared_obstacles": 56,
+     "distance": 9548.010999999999,
+     "crash_type": "thorn",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3008,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1201,
+     "truncated": false,
+     "cleared_obstacles": 55,
+     "distance": 9137.303499999987,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3009,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1318,
+     "truncated": false,
+     "cleared_obstacles": 61,
+     "distance": 10294.892500000009,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3010,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1219,
+     "truncated": false,
+     "cleared_obstacles": 55,
+     "distance": 9312.564999999991,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3011,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 984,
+     "truncated": false,
+     "cleared_obstacles": 43,
+     "distance": 7113.669999999954,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3012,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1161,
+     "truncated": false,
+     "cleared_obstacles": 52,
+     "distance": 8751.893499999978,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3013,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1118,
+     "truncated": false,
+     "cleared_obstacles": 51,
+     "distance": 8343.823499999971,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3014,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1287,
+     "truncated": false,
+     "cleared_obstacles": 61,
+     "distance": 9984.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3015,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1028,
+     "truncated": false,
+     "cleared_obstacles": 44,
+     "distance": 7510.6709999999575,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3016,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1296,
+     "truncated": false,
+     "cleared_obstacles": 60,
+     "distance": 10074.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3017,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1144,
+     "truncated": false,
+     "cleared_obstacles": 49,
+     "distance": 8589.789999999975,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3018,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1163,
+     "truncated": false,
+     "cleared_obstacles": 53,
+     "distance": 8771.030999999979,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3019,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1033,
+     "truncated": false,
+     "cleared_obstacles": 46,
+     "distance": 7556.213499999958,
+     "crash_type": "glider",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3020,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1052,
+     "truncated": false,
+     "cleared_obstacles": 47,
+     "distance": 7730.07299999996,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3021,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 71,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3022,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 71,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3023,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 72,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3024,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1201,
+     "truncated": false,
+     "cleared_obstacles": 55,
+     "distance": 9137.303499999987,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3025,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 73,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3026,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 556,
+     "truncated": false,
+     "cleared_obstacles": 21,
+     "distance": 3605.460999999975,
+     "crash_type": "thorn",
+     "prev_obstacle": "glider",
+     "crash_tag": "late_jump"
+    },
+    {
+     "course_seed": 3027,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 312,
+     "truncated": false,
+     "cleared_obstacles": 10,
+     "distance": 1892.397999999992,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "late_jump"
+    },
+    {
+     "course_seed": 3028,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 862,
+     "truncated": false,
+     "cleared_obstacles": 37,
+     "distance": 6048.335499999949,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "late_jump"
+    },
+    {
+     "course_seed": 3029,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 72,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3030,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1480,
+     "truncated": false,
+     "cleared_obstacles": 71,
+     "distance": 11914.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3031,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1458,
+     "truncated": false,
+     "cleared_obstacles": 73,
+     "distance": 11694.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3032,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 73,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3033,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1288,
+     "truncated": false,
+     "cleared_obstacles": 60,
+     "distance": 9994.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3034,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1421,
+     "truncated": false,
+     "cleared_obstacles": 69,
+     "distance": 11324.892500000009,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3035,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1441,
+     "truncated": false,
+     "cleared_obstacles": 70,
+     "distance": 11524.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3036,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 72,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3037,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 24,
+     "truncated": false,
+     "cleared_obstacles": 0,
+     "distance": 138.54999999999995,
+     "crash_type": "thorn",
+     "prev_obstacle": "none",
+     "crash_tag": "late_jump"
+    },
+    {
+     "course_seed": 3038,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 72,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3039,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 69,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3040,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1206,
+     "truncated": false,
+     "cleared_obstacles": 57,
+     "distance": 9185.873499999989,
+     "crash_type": "soarer",
+     "prev_obstacle": "rock",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3041,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 146,
+     "truncated": false,
+     "cleared_obstacles": 4,
+     "distance": 846.0584999999982,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 3042,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 71,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3043,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1182,
+     "truncated": false,
+     "cleared_obstacles": 53,
+     "distance": 8953.535499999984,
+     "crash_type": "glider",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3044,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1441,
+     "truncated": false,
+     "cleared_obstacles": 67,
+     "distance": 11524.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3045,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 71,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3046,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 32,
+     "truncated": false,
+     "cleared_obstacles": 0,
+     "distance": 183.3479999999999,
+     "crash_type": "glider",
+     "prev_obstacle": "none",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 3047,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 71,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3048,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 73,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 3049,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1318,
+     "truncated": false,
+     "cleared_obstacles": 62,
+     "distance": 10294.892500000009,
+     "crash_type": "soarer",
+     "prev_obstacle": "rock",
+     "crash_tag": "jumped_into_soarer"
+    }
+   ]
+  },
+  "speed_1.15x": {
+   "split": "eval_nominal",
+   "speed_multiplier": 1.15,
+   "n_episodes": 50,
+   "mean_survival_ticks": 955.26,
+   "std_survival_ticks": 202.52672021242037,
+   "median_survival_ticks": 973.5,
+   "cap_reach_rate": 0.0,
+   "mean_cleared_obstacles": 47.2,
+   "crash_counts_by_pair": {
+    "glider->glider": 4,
+    "glider->rock": 3,
+    "glider->skimmer": 1,
+    "rock->rock": 6,
+    "rock->thorn": 7,
+    "skimmer->glider": 4,
+    "skimmer->rock": 2,
+    "skimmer->skimmer": 2,
+    "skimmer->soarer": 1,
+    "soarer->soarer": 1,
+    "soarer->thorn": 1,
+    "thorn->glider": 8,
+    "thorn->skimmer": 1,
+    "thorn->soarer": 2,
+    "thorn->thorn": 7
+   },
+   "crash_tag_counts": {
+    "jumped_into_soarer": 4,
+    "late_jump": 3,
+    "second_obstacle_landing": 43
+   },
+   "transition_outcomes": {
+    "held_out": {
+     "encountered": 0,
+     "crashed": 0,
+     "crash_rate": null
+    },
+    "seen": {
+     "encountered": 2360,
+     "crashed": 50,
+     "crash_rate": 0.0211864406779661
+    },
+    "by_pair": {
+     "glider->glider": {
+      "encountered": 103,
+      "crashed": 4,
+      "crash_rate": 0.038834951456310676,
+      "held_out": false
+     },
+     "glider->rock": {
+      "encountered": 175,
+      "crashed": 3,
+      "crash_rate": 0.017142857142857144,
+      "held_out": false
+     },
+     "glider->skimmer": {
+      "encountered": 45,
+      "crashed": 1,
+      "crash_rate": 0.022222222222222223,
+      "held_out": false
+     },
+     "glider->thorn": {
+      "encountered": 91,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->rock": {
+      "encountered": 423,
+      "crashed": 6,
+      "crash_rate": 0.014184397163120567,
+      "held_out": false
+     },
+     "rock->skimmer": {
+      "encountered": 140,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->soarer": {
+      "encountered": 106,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->thorn": {
+      "encountered": 214,
+      "crashed": 7,
+      "crash_rate": 0.03271028037383177,
+      "held_out": false
+     },
+     "skimmer->glider": {
+      "encountered": 93,
+      "crashed": 4,
+      "crash_rate": 0.043010752688172046,
+      "held_out": false
+     },
+     "skimmer->rock": {
+      "encountered": 168,
+      "crashed": 2,
+      "crash_rate": 0.011904761904761904,
+      "held_out": false
+     },
+     "skimmer->skimmer": {
+      "encountered": 38,
+      "crashed": 2,
+      "crash_rate": 0.05263157894736842,
+      "held_out": false
+     },
+     "skimmer->soarer": {
+      "encountered": 38,
+      "crashed": 1,
+      "crash_rate": 0.02631578947368421,
+      "held_out": false
+     },
+     "soarer->glider": {
+      "encountered": 45,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->rock": {
+      "encountered": 105,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->skimmer": {
+      "encountered": 27,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->soarer": {
+      "encountered": 17,
+      "crashed": 1,
+      "crash_rate": 0.058823529411764705,
+      "held_out": false
+     },
+     "soarer->thorn": {
+      "encountered": 41,
+      "crashed": 1,
+      "crash_rate": 0.024390243902439025,
+      "held_out": false
+     },
+     "thorn->glider": {
+      "encountered": 178,
+      "crashed": 8,
+      "crash_rate": 0.0449438202247191,
+      "held_out": false
+     },
+     "thorn->skimmer": {
+      "encountered": 90,
+      "crashed": 1,
+      "crash_rate": 0.011111111111111112,
+      "held_out": false
+     },
+     "thorn->soarer": {
+      "encountered": 75,
+      "crashed": 2,
+      "crash_rate": 0.02666666666666667,
+      "held_out": false
+     },
+     "thorn->thorn": {
+      "encountered": 148,
+      "crashed": 7,
+      "crash_rate": 0.0472972972972973,
+      "held_out": false
+     }
+    }
+   },
+   "wall_time_sec": 1.98,
+   "episodes": [
+    {
+     "course_seed": 3000,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1021,
+     "truncated": false,
+     "cleared_obstacles": 51,
+     "distance": 8564.117275000202,
+     "crash_type": "glider",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3001,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 817,
+     "truncated": false,
+     "cleared_obstacles": 38,
+     "distance": 6518.815825000129,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3002,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 877,
+     "truncated": false,
+     "cleared_obstacles": 43,
+     "distance": 7102.987075000148,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3003,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1064,
+     "truncated": false,
+     "cleared_obstacles": 54,
+     "distance": 9016.609500000219,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3004,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 881,
+     "truncated": false,
+     "cleared_obstacles": 40,
+     "distance": 7142.44702500015,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3005,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 782,
+     "truncated": false,
+     "cleared_obstacles": 37,
+     "distance": 6184.74082500012,
+     "crash_type": "rock",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3006,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1262,
+     "truncated": false,
+     "cleared_obstacles": 65,
+     "distance": 11196.210825000308,
+     "crash_type": "rock",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3007,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 886,
+     "truncated": false,
+     "cleared_obstacles": 42,
+     "distance": 7191.862525000151,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3008,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 969,
+     "truncated": false,
+     "cleared_obstacles": 48,
+     "distance": 8026.859125000182,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3009,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1182,
+     "truncated": false,
+     "cleared_obstacles": 61,
+     "distance": 10296.56582500027,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3010,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 978,
+     "truncated": false,
+     "cleared_obstacles": 47,
+     "distance": 8119.067275000185,
+     "crash_type": "rock",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3011,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 879,
+     "truncated": false,
+     "cleared_obstacles": 43,
+     "distance": 7122.709000000149,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3012,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 992,
+     "truncated": false,
+     "cleared_obstacles": 49,
+     "distance": 8263.15020000019,
+     "crash_type": "soarer",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3013,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1000,
+     "truncated": false,
+     "cleared_obstacles": 51,
+     "distance": 8345.837500000192,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3014,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1154,
+     "truncated": false,
+     "cleared_obstacles": 61,
+     "distance": 9987.775875000258,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3015,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 918,
+     "truncated": false,
+     "cleared_obstacles": 44,
+     "distance": 7510.504525000165,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3016,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 784,
+     "truncated": false,
+     "cleared_obstacles": 37,
+     "distance": 6203.69800000012,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3017,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1011,
+     "truncated": false,
+     "cleared_obstacles": 48,
+     "distance": 8459.953150000198,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3018,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1041,
+     "truncated": false,
+     "cleared_obstacles": 53,
+     "distance": 8773.653025000209,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3019,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 923,
+     "truncated": false,
+     "cleared_obstacles": 46,
+     "distance": 7560.664650000167,
+     "crash_type": "glider",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3020,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 854,
+     "truncated": false,
+     "cleared_obstacles": 41,
+     "distance": 6877.34212500014,
+     "crash_type": "skimmer",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3021,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1082,
+     "truncated": false,
+     "cleared_obstacles": 55,
+     "distance": 9208.234575000224,
+     "crash_type": "skimmer",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3022,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 984,
+     "truncated": false,
+     "cleared_obstacles": 48,
+     "distance": 8180.720500000187,
+     "crash_type": "rock",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3023,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 870,
+     "truncated": false,
+     "cleared_obstacles": 41,
+     "distance": 7034.0871250001455,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3024,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 801,
+     "truncated": false,
+     "cleared_obstacles": 38,
+     "distance": 6365.484025000124,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3025,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 845,
+     "truncated": false,
+     "cleared_obstacles": 41,
+     "distance": 6789.625875000137,
+     "crash_type": "soarer",
+     "prev_obstacle": "thorn",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3026,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 815,
+     "truncated": false,
+     "cleared_obstacles": 39,
+     "distance": 6499.593000000128,
+     "crash_type": "skimmer",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3027,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 557,
+     "truncated": false,
+     "cleared_obstacles": 23,
+     "distance": 4154.84707500006,
+     "crash_type": "thorn",
+     "prev_obstacle": "soarer",
+     "crash_tag": "late_jump"
+    },
+    {
+     "course_seed": 3028,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 849,
+     "truncated": false,
+     "cleared_obstacles": 41,
+     "distance": 6828.5706250001385,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "late_jump"
+    },
+    {
+     "course_seed": 3029,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1152,
+     "truncated": false,
+     "cleared_obstacles": 60,
+     "distance": 9965.840200000255,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3030,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1116,
+     "truncated": false,
+     "cleared_obstacles": 56,
+     "distance": 9573.751150000238,
+     "crash_type": "glider",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3031,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1047,
+     "truncated": false,
+     "cleared_obstacles": 54,
+     "distance": 8836.82770000021,
+     "crash_type": "glider",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3032,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1352,
+     "truncated": false,
+     "cleared_obstacles": 74,
+     "distance": 12230.126375000318,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3033,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 857,
+     "truncated": false,
+     "cleared_obstacles": 41,
+     "distance": 6906.653325000141,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3034,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1274,
+     "truncated": false,
+     "cleared_obstacles": 69,
+     "distance": 11333.379375000313,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3035,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 710,
+     "truncated": false,
+     "cleared_obstacles": 33,
+     "distance": 5513.005125000097,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3036,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 988,
+     "truncated": false,
+     "cleared_obstacles": 47,
+     "distance": 8221.903150000187,
+     "crash_type": "soarer",
+     "prev_obstacle": "soarer",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3037,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 854,
+     "truncated": false,
+     "cleared_obstacles": 40,
+     "distance": 6877.34212500014,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3038,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 87,
+     "truncated": false,
+     "cleared_obstacles": 3,
+     "distance": 572.0077000000014,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "late_jump"
+    },
+    {
+     "course_seed": 3039,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1088,
+     "truncated": false,
+     "cleared_obstacles": 53,
+     "distance": 9272.399400000226,
+     "crash_type": "soarer",
+     "prev_obstacle": "thorn",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3040,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 909,
+     "truncated": false,
+     "cleared_obstacles": 46,
+     "distance": 7420.469875000161,
+     "crash_type": "rock",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3041,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1020,
+     "truncated": false,
+     "cleared_obstacles": 50,
+     "distance": 8553.682750000202,
+     "crash_type": "skimmer",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3042,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1232,
+     "truncated": false,
+     "cleared_obstacles": 63,
+     "distance": 10855.825200000294,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3043,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1058,
+     "truncated": false,
+     "cleared_obstacles": 53,
+     "distance": 8953.024275000214,
+     "crash_type": "glider",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3044,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1080,
+     "truncated": false,
+     "cleared_obstacles": 53,
+     "distance": 9186.878500000223,
+     "crash_type": "glider",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3045,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 877,
+     "truncated": false,
+     "cleared_obstacles": 41,
+     "distance": 7102.987075000148,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3046,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 923,
+     "truncated": false,
+     "cleared_obstacles": 45,
+     "distance": 7560.664650000167,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3047,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1268,
+     "truncated": false,
+     "cleared_obstacles": 66,
+     "distance": 11264.722650000309,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3048,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 1079,
+     "truncated": false,
+     "cleared_obstacles": 55,
+     "distance": 9176.206500000222,
+     "crash_type": "glider",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3049,
+     "speed_multiplier": 1.15,
+     "survival_ticks": 714,
+     "truncated": false,
+     "cleared_obstacles": 33,
+     "distance": 5549.776375000099,
+     "crash_type": "glider",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    }
+   ]
+  },
+  "speed_1.25x": {
+   "split": "eval_nominal",
+   "speed_multiplier": 1.25,
+   "n_episodes": 50,
+   "mean_survival_ticks": 782.82,
+   "std_survival_ticks": 190.5548414499091,
+   "median_survival_ticks": 797.0,
+   "cap_reach_rate": 0.0,
+   "mean_cleared_obstacles": 40.08,
+   "crash_counts_by_pair": {
+    "glider->glider": 2,
+    "glider->rock": 4,
+    "rock->rock": 7,
+    "rock->thorn": 8,
+    "skimmer->glider": 2,
+    "skimmer->rock": 2,
+    "skimmer->skimmer": 1,
+    "skimmer->soarer": 4,
+    "soarer->soarer": 1,
+    "thorn->glider": 8,
+    "thorn->skimmer": 1,
+    "thorn->soarer": 4,
+    "thorn->thorn": 6
+   },
+   "crash_tag_counts": {
+    "jumped_into_soarer": 9,
+    "late_jump": 1,
+    "second_obstacle_landing": 40
+   },
+   "transition_outcomes": {
+    "held_out": {
+     "encountered": 0,
+     "crashed": 0,
+     "crash_rate": null
+    },
+    "seen": {
+     "encountered": 2004,
+     "crashed": 50,
+     "crash_rate": 0.0249500998003992
+    },
+    "by_pair": {
+     "glider->glider": {
+      "encountered": 86,
+      "crashed": 2,
+      "crash_rate": 0.023255813953488372,
+      "held_out": false
+     },
+     "glider->rock": {
+      "encountered": 144,
+      "crashed": 4,
+      "crash_rate": 0.027777777777777776,
+      "held_out": false
+     },
+     "glider->skimmer": {
+      "encountered": 38,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "glider->thorn": {
+      "encountered": 77,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->rock": {
+      "encountered": 349,
+      "crashed": 7,
+      "crash_rate": 0.02005730659025788,
+      "held_out": false
+     },
+     "rock->skimmer": {
+      "encountered": 116,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->soarer": {
+      "encountered": 98,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->thorn": {
+      "encountered": 179,
+      "crashed": 8,
+      "crash_rate": 0.0446927374301676,
+      "held_out": false
+     },
+     "skimmer->glider": {
+      "encountered": 75,
+      "crashed": 2,
+      "crash_rate": 0.02666666666666667,
+      "held_out": false
+     },
+     "skimmer->rock": {
+      "encountered": 144,
+      "crashed": 2,
+      "crash_rate": 0.013888888888888888,
+      "held_out": false
+     },
+     "skimmer->skimmer": {
+      "encountered": 27,
+      "crashed": 1,
+      "crash_rate": 0.037037037037037035,
+      "held_out": false
+     },
+     "skimmer->soarer": {
+      "encountered": 37,
+      "crashed": 4,
+      "crash_rate": 0.10810810810810811,
+      "held_out": false
+     },
+     "soarer->glider": {
+      "encountered": 41,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->rock": {
+      "encountered": 95,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->skimmer": {
+      "encountered": 22,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->soarer": {
+      "encountered": 15,
+      "crashed": 1,
+      "crash_rate": 0.06666666666666667,
+      "held_out": false
+     },
+     "soarer->thorn": {
+      "encountered": 39,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "thorn->glider": {
+      "encountered": 144,
+      "crashed": 8,
+      "crash_rate": 0.05555555555555555,
+      "held_out": false
+     },
+     "thorn->skimmer": {
+      "encountered": 81,
+      "crashed": 1,
+      "crash_rate": 0.012345679012345678,
+      "held_out": false
+     },
+     "thorn->soarer": {
+      "encountered": 68,
+      "crashed": 4,
+      "crash_rate": 0.058823529411764705,
+      "held_out": false
+     },
+     "thorn->thorn": {
+      "encountered": 129,
+      "crashed": 6,
+      "crash_rate": 0.046511627906976744,
+      "held_out": false
+     }
+    }
+   },
+   "wall_time_sec": 1.57,
+   "episodes": [
+    {
+     "course_seed": 3000,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 930,
+     "truncated": false,
+     "cleared_obstacles": 49,
+     "distance": 8294.628124999817,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3001,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 763,
+     "truncated": false,
+     "cleared_obstacles": 38,
+     "distance": 6527.663749999876,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3002,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 819,
+     "truncated": false,
+     "cleared_obstacles": 43,
+     "distance": 7106.5812499998565,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3003,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 625,
+     "truncated": false,
+     "cleared_obstacles": 30,
+     "distance": 5159.609374999918,
+     "crash_type": "glider",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3004,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 603,
+     "truncated": false,
+     "cleared_obstacles": 27,
+     "distance": 4949.2137499999235,
+     "crash_type": "soarer",
+     "prev_obstacle": "thorn",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3005,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 730,
+     "truncated": false,
+     "cleared_obstacles": 37,
+     "distance": 6192.940624999887,
+     "crash_type": "rock",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3006,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 953,
+     "truncated": false,
+     "cleared_obstacles": 49,
+     "distance": 8547.541874999806,
+     "crash_type": "rock",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3007,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 956,
+     "truncated": false,
+     "cleared_obstacles": 50,
+     "distance": 8580.701249999805,
+     "crash_type": "glider",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3008,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 906,
+     "truncated": false,
+     "cleared_obstacles": 48,
+     "distance": 8033.185624999825,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3009,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 888,
+     "truncated": false,
+     "cleared_obstacles": 46,
+     "distance": 7838.757499999832,
+     "crash_type": "soarer",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3010,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 650,
+     "truncated": false,
+     "cleared_obstacles": 30,
+     "distance": 5401.265624999911,
+     "crash_type": "soarer",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3011,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 628,
+     "truncated": false,
+     "cleared_obstacles": 31,
+     "distance": 5188.463749999917,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3012,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 927,
+     "truncated": false,
+     "cleared_obstacles": 49,
+     "distance": 8261.809999999818,
+     "crash_type": "soarer",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3013,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 603,
+     "truncated": false,
+     "cleared_obstacles": 31,
+     "distance": 4949.2137499999235,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3014,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 858,
+     "truncated": false,
+     "cleared_obstacles": 47,
+     "distance": 7517.860624999844,
+     "crash_type": "skimmer",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3015,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 858,
+     "truncated": false,
+     "cleared_obstacles": 44,
+     "distance": 7517.860624999844,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3016,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 731,
+     "truncated": false,
+     "cleared_obstacles": 37,
+     "distance": 6203.013749999887,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3017,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 945,
+     "truncated": false,
+     "cleared_obstacles": 48,
+     "distance": 8459.30937499981,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3018,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 1022,
+     "truncated": false,
+     "cleared_obstacles": 56,
+     "distance": 9320.169374999776,
+     "crash_type": "rock",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3019,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 668,
+     "truncated": false,
+     "cleared_obstacles": 33,
+     "distance": 5576.951249999905,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3020,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 797,
+     "truncated": false,
+     "cleared_obstacles": 41,
+     "distance": 6877.513124999865,
+     "crash_type": "skimmer",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3021,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 702,
+     "truncated": false,
+     "cleared_obstacles": 35,
+     "distance": 5912.669374999896,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3022,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 919,
+     "truncated": false,
+     "cleared_obstacles": 48,
+     "distance": 8174.487499999819,
+     "crash_type": "rock",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3023,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 550,
+     "truncated": false,
+     "cleared_obstacles": 26,
+     "distance": 4451.046874999937,
+     "crash_type": "rock",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3024,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 747,
+     "truncated": false,
+     "cleared_obstacles": 38,
+     "distance": 6364.778749999881,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3025,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 788,
+     "truncated": false,
+     "cleared_obstacles": 41,
+     "distance": 6784.413749999868,
+     "crash_type": "soarer",
+     "prev_obstacle": "thorn",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3026,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 668,
+     "truncated": false,
+     "cleared_obstacles": 33,
+     "distance": 5576.951249999905,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3027,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 1358,
+     "truncated": false,
+     "cleared_obstacles": 75,
+     "distance": 13368.615624999647,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3028,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 1071,
+     "truncated": false,
+     "cleared_obstacles": 60,
+     "distance": 9881.494999999755,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3029,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 777,
+     "truncated": false,
+     "cleared_obstacles": 40,
+     "distance": 6671.106874999872,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3030,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 1045,
+     "truncated": false,
+     "cleared_obstacles": 56,
+     "distance": 9582.340624999766,
+     "crash_type": "glider",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3031,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 644,
+     "truncated": false,
+     "cleared_obstacles": 32,
+     "distance": 5343.018749999912,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3032,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 981,
+     "truncated": false,
+     "cleared_obstacles": 53,
+     "distance": 8858.560624999795,
+     "crash_type": "rock",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3033,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 799,
+     "truncated": false,
+     "cleared_obstacles": 41,
+     "distance": 6898.2499999998645,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3034,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 845,
+     "truncated": false,
+     "cleared_obstacles": 45,
+     "distance": 7380.028124999847,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3035,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 528,
+     "truncated": false,
+     "cleared_obstacles": 26,
+     "distance": 4247.869999999942,
+     "crash_type": "soarer",
+     "prev_obstacle": "thorn",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3036,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 923,
+     "truncated": false,
+     "cleared_obstacles": 47,
+     "distance": 8218.113749999819,
+     "crash_type": "soarer",
+     "prev_obstacle": "soarer",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3037,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 797,
+     "truncated": false,
+     "cleared_obstacles": 40,
+     "distance": 6877.513124999865,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3038,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 905,
+     "truncated": false,
+     "cleared_obstacles": 48,
+     "distance": 8022.346874999826,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3039,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 840,
+     "truncated": false,
+     "cleared_obstacles": 42,
+     "distance": 7327.21249999985,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3040,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 493,
+     "truncated": false,
+     "cleared_obstacles": 23,
+     "distance": 3928.998124999948,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3041,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 835,
+     "truncated": false,
+     "cleared_obstacles": 42,
+     "distance": 7274.506249999852,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3042,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 826,
+     "truncated": false,
+     "cleared_obstacles": 42,
+     "distance": 7179.910624999855,
+     "crash_type": "soarer",
+     "prev_obstacle": "thorn",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3043,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 726,
+     "truncated": false,
+     "cleared_obstacles": 36,
+     "distance": 6152.691874999889,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3044,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 670,
+     "truncated": false,
+     "cleared_obstacles": 32,
+     "distance": 5596.559374999904,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3045,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 681,
+     "truncated": false,
+     "cleared_obstacles": 32,
+     "distance": 5704.716874999902,
+     "crash_type": "soarer",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "jumped_into_soarer"
+    },
+    {
+     "course_seed": 3046,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 862,
+     "truncated": false,
+     "cleared_obstacles": 45,
+     "distance": 7560.419374999842,
+     "crash_type": "rock",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3047,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 575,
+     "truncated": false,
+     "cleared_obstacles": 27,
+     "distance": 4684.499999999931,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 3048,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 61,
+     "truncated": false,
+     "cleared_obstacles": 2,
+     "distance": 434.52312499999914,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "late_jump"
+    },
+    {
+     "course_seed": 3049,
+     "speed_multiplier": 1.25,
+     "survival_ticks": 665,
+     "truncated": false,
+     "cleared_obstacles": 33,
+     "distance": 5547.571874999905,
+     "crash_type": "glider",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    }
+   ]
+  },
+  "held_out_sequences": {
+   "split": "eval_sequences",
+   "speed_multiplier": 1.0,
+   "n_episodes": 50,
+   "mean_survival_ticks": 875.38,
+   "std_survival_ticks": 554.8932109874836,
+   "median_survival_ticks": 1126.5,
+   "cap_reach_rate": 0.18,
+   "mean_cleared_obstacles": 39.22,
+   "crash_counts_by_pair": {
+    "glider->glider": 1,
+    "glider->thorn": 2,
+    "none->glider": 2,
+    "rock->glider": 23,
+    "rock->thorn": 1,
+    "skimmer->glider": 1,
+    "skimmer->thorn": 7,
+    "thorn->glider": 2,
+    "thorn->rock": 1,
+    "thorn->thorn": 1
+   },
+   "crash_tag_counts": {
+    "other_collision": 23,
+    "second_obstacle_landing": 18
+   },
+   "transition_outcomes": {
+    "held_out": {
+     "encountered": 977,
+     "crashed": 31,
+     "crash_rate": 0.03172978505629478
+    },
+    "seen": {
+     "encountered": 975,
+     "crashed": 8,
+     "crash_rate": 0.008205128205128205
+    },
+    "by_pair": {
+     "glider->glider": {
+      "encountered": 24,
+      "crashed": 1,
+      "crash_rate": 0.041666666666666664,
+      "held_out": false
+     },
+     "glider->rock": {
+      "encountered": 125,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "glider->skimmer": {
+      "encountered": 55,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "glider->soarer": {
+      "encountered": 131,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": true
+     },
+     "glider->thorn": {
+      "encountered": 61,
+      "crashed": 2,
+      "crash_rate": 0.03278688524590164,
+      "held_out": false
+     },
+     "rock->glider": {
+      "encountered": 355,
+      "crashed": 23,
+      "crash_rate": 0.0647887323943662,
+      "held_out": true
+     },
+     "rock->rock": {
+      "encountered": 209,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->skimmer": {
+      "encountered": 88,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->soarer": {
+      "encountered": 27,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "rock->thorn": {
+      "encountered": 107,
+      "crashed": 1,
+      "crash_rate": 0.009345794392523364,
+      "held_out": false
+     },
+     "skimmer->glider": {
+      "encountered": 8,
+      "crashed": 1,
+      "crash_rate": 0.125,
+      "held_out": false
+     },
+     "skimmer->rock": {
+      "encountered": 25,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "skimmer->skimmer": {
+      "encountered": 20,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "skimmer->soarer": {
+      "encountered": 2,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "skimmer->thorn": {
+      "encountered": 155,
+      "crashed": 7,
+      "crash_rate": 0.04516129032258064,
+      "held_out": true
+     },
+     "soarer->glider": {
+      "encountered": 14,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->rock": {
+      "encountered": 81,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->skimmer": {
+      "encountered": 33,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->soarer": {
+      "encountered": 11,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "soarer->thorn": {
+      "encountered": 38,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "thorn->glider": {
+      "encountered": 11,
+      "crashed": 2,
+      "crash_rate": 0.18181818181818182,
+      "held_out": false
+     },
+     "thorn->rock": {
+      "encountered": 336,
+      "crashed": 1,
+      "crash_rate": 0.002976190476190476,
+      "held_out": true
+     },
+     "thorn->skimmer": {
+      "encountered": 12,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "thorn->soarer": {
+      "encountered": 4,
+      "crashed": 0,
+      "crash_rate": 0.0,
+      "held_out": false
+     },
+     "thorn->thorn": {
+      "encountered": 20,
+      "crashed": 1,
+      "crash_rate": 0.05,
+      "held_out": false
+     }
+    }
+   },
+   "wall_time_sec": 1.72,
+   "episodes": [
+    {
+     "course_seed": 9000,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 70,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 9001,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 70,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 9002,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 222,
+     "truncated": false,
+     "cleared_obstacles": 7,
+     "distance": 1313.135499999996,
+     "crash_type": "glider",
+     "prev_obstacle": "glider",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9003,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 24,
+     "truncated": false,
+     "cleared_obstacles": 0,
+     "distance": 138.54999999999995,
+     "crash_type": "glider",
+     "prev_obstacle": "none",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9004,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1212,
+     "truncated": false,
+     "cleared_obstacles": 55,
+     "distance": 9244.27299999999,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9005,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 70,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 9006,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1169,
+     "truncated": false,
+     "cleared_obstacles": 55,
+     "distance": 8828.52749999998,
+     "crash_type": "thorn",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9007,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 330,
+     "truncated": false,
+     "cleared_obstacles": 12,
+     "distance": 2011.652499999991,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9008,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 143,
+     "truncated": false,
+     "cleared_obstacles": 4,
+     "distance": 828.0359999999982,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9009,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 73,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 9010,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1271,
+     "truncated": false,
+     "cleared_obstacles": 57,
+     "distance": 9825.246000000005,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9011,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1078,
+     "truncated": false,
+     "cleared_obstacles": 47,
+     "distance": 7970.033499999964,
+     "crash_type": "thorn",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9012,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 33,
+     "truncated": false,
+     "cleared_obstacles": 0,
+     "distance": 188.9634999999999,
+     "crash_type": "glider",
+     "prev_obstacle": "none",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9013,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1452,
+     "truncated": false,
+     "cleared_obstacles": 68,
+     "distance": 11634.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9014,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1361,
+     "truncated": false,
+     "cleared_obstacles": 64,
+     "distance": 10724.892500000009,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9015,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 670,
+     "truncated": false,
+     "cleared_obstacles": 26,
+     "distance": 4477.247499999963,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9016,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 391,
+     "truncated": false,
+     "cleared_obstacles": 13,
+     "distance": 2424.2259999999874,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9017,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 72,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 9018,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 368,
+     "truncated": false,
+     "cleared_obstacles": 13,
+     "distance": 2267.135999999989,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9019,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1110,
+     "truncated": false,
+     "cleared_obstacles": 49,
+     "distance": 8268.61749999997,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9020,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 52,
+     "truncated": false,
+     "cleared_obstacles": 1,
+     "distance": 296.3229999999998,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9021,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 117,
+     "truncated": false,
+     "cleared_obstacles": 3,
+     "distance": 673.1604999999988,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9022,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1282,
+     "truncated": false,
+     "cleared_obstacles": 57,
+     "distance": 9934.910500000009,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9023,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 329,
+     "truncated": false,
+     "cleared_obstacles": 11,
+     "distance": 2004.997499999991,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9024,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 666,
+     "truncated": false,
+     "cleared_obstacles": 25,
+     "distance": 4445.888499999964,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9025,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1449,
+     "truncated": false,
+     "cleared_obstacles": 71,
+     "distance": 11604.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9026,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1249,
+     "truncated": false,
+     "cleared_obstacles": 55,
+     "distance": 9607.1875,
+     "crash_type": "thorn",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9027,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1195,
+     "truncated": false,
+     "cleared_obstacles": 53,
+     "distance": 9079.134999999986,
+     "crash_type": "thorn",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9028,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1177,
+     "truncated": false,
+     "cleared_obstacles": 54,
+     "distance": 8905.385499999982,
+     "crash_type": "rock",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9029,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 145,
+     "truncated": false,
+     "cleared_obstacles": 4,
+     "distance": 840.0474999999982,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9030,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 329,
+     "truncated": false,
+     "cleared_obstacles": 11,
+     "distance": 2004.997499999991,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9031,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 73,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 9032,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 223,
+     "truncated": false,
+     "cleared_obstacles": 7,
+     "distance": 1319.415999999996,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9033,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 71,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 9034,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 73,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 9035,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 88,
+     "truncated": false,
+     "cleared_obstacles": 2,
+     "distance": 503.2059999999994,
+     "crash_type": "glider",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9036,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1095,
+     "truncated": false,
+     "cleared_obstacles": 50,
+     "distance": 8128.209999999966,
+     "crash_type": "thorn",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9037,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1500,
+     "truncated": true,
+     "cleared_obstacles": 71,
+     "distance": 12104.892500000009,
+     "crash_type": null,
+     "prev_obstacle": null,
+     "crash_tag": null
+    },
+    {
+     "course_seed": 9038,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 785,
+     "truncated": false,
+     "cleared_obstacles": 32,
+     "distance": 5402.767499999952,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9039,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 515,
+     "truncated": false,
+     "cleared_obstacles": 20,
+     "distance": 3303.0449999999782,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9040,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 205,
+     "truncated": false,
+     "cleared_obstacles": 6,
+     "distance": 1206.9024999999965,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9041,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1143,
+     "truncated": false,
+     "cleared_obstacles": 51,
+     "distance": 8580.285999999975,
+     "crash_type": "thorn",
+     "prev_obstacle": "thorn",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9042,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1328,
+     "truncated": false,
+     "cleared_obstacles": 63,
+     "distance": 10394.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "glider",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9043,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1345,
+     "truncated": false,
+     "cleared_obstacles": 63,
+     "distance": 10564.892500000009,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9044,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1480,
+     "truncated": false,
+     "cleared_obstacles": 68,
+     "distance": 11914.892500000009,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9045,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1194,
+     "truncated": false,
+     "cleared_obstacles": 54,
+     "distance": 9069.452499999985,
+     "crash_type": "thorn",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    },
+    {
+     "course_seed": 9046,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 223,
+     "truncated": false,
+     "cleared_obstacles": 7,
+     "distance": 1319.415999999996,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9047,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 93,
+     "truncated": false,
+     "cleared_obstacles": 2,
+     "distance": 532.2984999999993,
+     "crash_type": "glider",
+     "prev_obstacle": "rock",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9048,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 274,
+     "truncated": false,
+     "cleared_obstacles": 9,
+     "distance": 1644.362499999994,
+     "crash_type": "glider",
+     "prev_obstacle": "thorn",
+     "crash_tag": "other_collision"
+    },
+    {
+     "course_seed": 9049,
+     "speed_multiplier": 1.0,
+     "survival_ticks": 1454,
+     "truncated": false,
+     "cleared_obstacles": 69,
+     "distance": 11654.892500000009,
+     "crash_type": "thorn",
+     "prev_obstacle": "skimmer",
+     "crash_tag": "second_obstacle_landing"
+    }
+   ]
+  }
+ }
+}
