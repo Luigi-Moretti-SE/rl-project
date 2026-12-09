@@ -20,6 +20,7 @@ class DQNConfig:
     n_actions: int = 3
     hidden_dims: tuple[int, ...] = (128, 128)
     learning_rate: float = 3e-4
+    learning_rate_end: float | None = None
     gamma: float = 0.99
     buffer_size: int = 100_000
     batch_size: int = 64
@@ -146,6 +147,23 @@ class DQNAgent:
             self.config.eps_start + fraction * (self.config.eps_end - self.config.eps_start)
         )
 
+    def lr_by_step(self, step: int, total_steps: int) -> float:
+        """Linearly anneal learning rate toward learning_rate_end when configured."""
+        if self.config.learning_rate_end is None or total_steps <= 0:
+            return float(self.config.learning_rate)
+        fraction = min(max(step, 0) / float(total_steps), 1.0)
+        return float(
+            self.config.learning_rate
+            + fraction * (self.config.learning_rate_end - self.config.learning_rate)
+        )
+
+    def set_learning_rate(self, lr: float) -> float:
+        """Update every optimizer parameter group's learning rate in place."""
+        value = float(lr)
+        for group in self.optimizer.param_groups:
+            group["lr"] = value
+        return value
+
     @torch.no_grad()
     def q_values(self, observation: np.ndarray) -> np.ndarray:
         """Return greedy Q-values [Q(RUN), Q(JUMP), Q(DUCK)] for diagnostics."""
@@ -195,7 +213,7 @@ class DQNAgent:
             ):
                 target_param.data.mul_(1.0 - tau).add_(online_param.data, alpha=tau)
 
-    def maybe_update(self, step: int) -> dict[str, float] | None:
+    def maybe_update(self, step: int, *, total_steps: int | None = None) -> dict[str, float] | None:
         """Run one gradient step if warmup is satisfied and step aligns with train_freq."""
         if len(self.buffer) < self.config.learning_starts or step % self.config.train_freq != 0:
             return None
@@ -215,6 +233,11 @@ class DQNAgent:
             target = rewards + self.config.gamma * (1.0 - terminated) * next_q
 
         loss = F.smooth_l1_loss(q_pred, target)
+        if self.config.learning_rate_end is not None and total_steps is not None and total_steps > 0:
+            current_lr = self.set_learning_rate(self.lr_by_step(step, total_steps))
+        else:
+            current_lr = float(self.optimizer.param_groups[0]["lr"])
+
         self.optimizer.zero_grad(set_to_none=True)
         loss.backward()
         nn.utils.clip_grad_norm_(self.online_net.parameters(), self.config.max_grad_norm)
@@ -229,6 +252,7 @@ class DQNAgent:
         return {
             "loss": float(loss.item()),
             "mean_q": float(q_pred.mean().item()),
+            "lr": current_lr,
         }
 
     def save(

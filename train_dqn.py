@@ -13,9 +13,9 @@ import torch
 
 from agents.base import DEFAULT_TOTAL_TICKS, EVAL_INTERVAL_TICKS
 from agents.course_sampler import RegimeCourseSampler
-from agents.diagnostics import evaluate_policy
 from agents.dqn import DQNAgent, DQNConfig
-from env.dino import DinoConfig, DinoEnv
+from env.dino import DinoEnv
+from eval import evaluate_dev_checkpoint, load_dev_suite
 
 
 def parse_args() -> argparse.Namespace:
@@ -29,12 +29,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, default=Path("runs/dqn"))
     parser.add_argument("--checkpoint-dir", type=Path, default=Path("checkpoints/dqn"))
     parser.add_argument("--lr", type=float, default=3e-4)
+    parser.add_argument(
+        "--lr-end",
+        type=float,
+        default=None,
+        help="Optional final learning rate for linear decay across total-timesteps",
+    )
     parser.add_argument("--gamma", type=float, default=0.99)
     parser.add_argument("--buffer-size", type=int, default=100_000)
     parser.add_argument("--batch-size", type=int, default=64)
     parser.add_argument("--learning-starts", type=int, default=2_000)
     parser.add_argument("--train-freq", type=int, default=4)
     parser.add_argument("--target-update-interval", type=int, default=1_000)
+    parser.add_argument(
+        "--tau",
+        type=float,
+        default=1.0,
+        help="Polyak soft target update factor; 1.0 uses hard copies every target-update-interval",
+    )
     parser.add_argument("--eps-decay-steps", type=int, default=40_000)
     parser.add_argument("--hidden-dims", type=int, nargs="+", default=[128, 128])
     parser.add_argument("--device", type=str, default="cpu")
@@ -51,52 +63,30 @@ def _versions_dict() -> dict[str, str]:
     }
 
 
-def _evaluate_dev_checkpoint(
-    agent: DQNAgent,
-    dev_seeds: tuple[int, ...],
-    nominal_config: DinoConfig,
-    step: int,
-    elapsed_sec: float,
-) -> dict:
-    summary = evaluate_policy(
-        agent,
-        dev_seeds,
-        speed_multiplier=1.0,
-        config=nominal_config,
-    )
-    return {
-        "step": int(step),
-        "mean_survival_ticks": summary["mean_survival_ticks"],
-        "std_survival_ticks": summary["std_survival_ticks"],
-        "cap_reach_rate": summary["cap_reach_rate"],
-        "mean_cleared_obstacles": summary["mean_cleared_obstacles"],
-        "missing_second_obstacle_episodes": summary["missing_second_obstacle_episodes"],
-        "wall_time_sec": round(elapsed_sec, 3),
-    }
-
-
 def main() -> None:
     args = parse_args()
     if args.device == "cpu" and args.num_threads > 0:
         torch.set_num_threads(args.num_threads)
 
+    dev_suite = load_dev_suite(args.splits_path).limit(args.dev_episodes)
+    sampler_seed = args.seed * 1009 + 17
     sampler = RegimeCourseSampler(
         regime=args.regime,
-        sampler_seed=args.seed * 1009 + 17,
+        sampler_seed=sampler_seed,
         splits_path=args.splits_path,
     )
-    dev_seeds = sampler.dev_seeds[: args.dev_episodes]
-    nominal_config = DinoConfig()
 
     dqn_config = DQNConfig(
         hidden_dims=tuple(args.hidden_dims),
         learning_rate=args.lr,
+        learning_rate_end=args.lr_end,
         gamma=args.gamma,
         buffer_size=args.buffer_size,
         batch_size=args.batch_size,
         learning_starts=args.learning_starts,
         train_freq=args.train_freq,
         target_update_interval=args.target_update_interval,
+        tau=args.tau,
         eps_decay_steps=args.eps_decay_steps,
     )
     agent = DQNAgent(dqn_config, seed=args.seed, device=args.device)
@@ -110,7 +100,9 @@ def main() -> None:
     best_survival = -1.0
     start_time = time.perf_counter()
 
-    initial_eval = _evaluate_dev_checkpoint(agent, dev_seeds, nominal_config, 0, 0.0)
+    initial_eval = evaluate_dev_checkpoint(
+        agent, step=0, wall_time_sec=0.0, suite=dev_suite
+    )
     checkpoints.append(initial_eval)
     best_survival = initial_eval["mean_survival_ticks"]
     agent.save(ckpt_root / "best.pt", step=0, extra_metadata=initial_eval)
@@ -139,7 +131,7 @@ def main() -> None:
             next_obs, reward, terminated, truncated, _ = env.step(action)
             agent.store_transition(obs, action, float(reward), next_obs, terminated)
 
-            metrics = agent.maybe_update(step)
+            metrics = agent.maybe_update(step, total_steps=args.total_timesteps)
             if metrics is not None:
                 recent_losses.append(metrics["loss"])
                 if len(recent_losses) > 250:
@@ -166,8 +158,8 @@ def main() -> None:
             ) or step == args.total_timesteps
             if is_eval_step:
                 elapsed = time.perf_counter() - start_time
-                dev_metrics = _evaluate_dev_checkpoint(
-                    agent, dev_seeds, nominal_config, step, elapsed
+                dev_metrics = evaluate_dev_checkpoint(
+                    agent, step=step, wall_time_sec=round(elapsed, 3), suite=dev_suite
                 )
                 checkpoints.append(dev_metrics)
                 if dev_metrics["mean_survival_ticks"] >= best_survival:
@@ -199,10 +191,11 @@ def main() -> None:
         "algo": "dqn",
         "regime": args.regime,
         "train_seed": args.seed,
+        "sampler_seed": sampler_seed,
         "total_timesteps": args.total_timesteps,
         "eval_interval": args.eval_interval,
-        "split": sampler.split_mode,
-        "dev_episodes": len(dev_seeds),
+        "split": dev_suite.split,
+        "dev_episodes": len(dev_suite.seeds),
         "hyperparameters": hyperparams,
         "versions": _versions_dict(),
         "best_checkpoint": str(ckpt_root / "best.pt"),

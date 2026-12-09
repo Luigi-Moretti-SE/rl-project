@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+import torch
 
 from agents import DEFAULT_HELD_OUT_TRANSITIONS, make_random_policy, timing_policy
 from agents.course_sampler import (
@@ -176,6 +177,66 @@ class DQNAgentTests(unittest.TestCase):
             np.testing.assert_allclose(loaded.q_values(sample_obs), expected_q)
             policy = load_dqn_policy(ckpt)
             self.assertEqual(int(policy(sample_obs)), int(np.argmax(expected_q)))
+
+    def test_polyak_tau_linear_lr_decay_and_legacy_checkpoint_load(self):
+        config = DQNConfig(
+            hidden_dims=(16, 16),
+            learning_rate=3e-4,
+            learning_rate_end=5e-5,
+            buffer_size=100,
+            batch_size=8,
+            learning_starts=10,
+            train_freq=2,
+            tau=0.1,
+        )
+        agent = DQNAgent(config, seed=9)
+        initial_target = [p.detach().clone() for p in agent.target_net.parameters()]
+
+        rng = np.random.default_rng(9)
+        lrs: list[float] = []
+        for step in range(1, 21):
+            obs = rng.uniform(-0.5, 0.5, size=11).astype(np.float32)
+            next_obs = rng.uniform(-0.5, 0.5, size=11).astype(np.float32)
+            agent.store_transition(obs, step % 3, 1.0, next_obs, terminated=False)
+            metrics = agent.maybe_update(step, total_steps=40)
+            if metrics is not None:
+                lrs.append(metrics["lr"])
+
+        self.assertGreaterEqual(len(lrs), 4)
+        for prev_lr, next_lr in zip(lrs, lrs[1:]):
+            self.assertLess(next_lr, prev_lr)
+        self.assertAlmostEqual(lrs[-1], float(agent.optimizer.param_groups[0]["lr"]))
+
+        changed_from_init = any(
+            not torch.allclose(t0, t1)
+            for t0, t1 in zip(initial_target, agent.target_net.parameters())
+        )
+        identical_to_online = all(
+            torch.allclose(t1, o1)
+            for t1, o1 in zip(agent.target_net.parameters(), agent.online_net.parameters())
+        )
+        self.assertTrue(changed_from_init)
+        self.assertFalse(identical_to_online)
+
+        sample_obs = np.zeros(11, dtype=np.float32)
+        with tempfile.TemporaryDirectory() as tmp:
+            ckpt = Path(tmp) / "polyak.pt"
+            agent.save(ckpt, step=20)
+            loaded = DQNAgent.load(ckpt)
+            self.assertEqual(loaded.config.learning_rate_end, 5e-5)
+            self.assertEqual(loaded.config.tau, 0.1)
+            np.testing.assert_allclose(loaded.q_values(sample_obs), agent.q_values(sample_obs))
+
+            # Simulate an older checkpoint saved before learning_rate_end existed.
+            legacy_ckpt = Path(tmp) / "legacy.pt"
+            payload = torch.load(ckpt, map_location="cpu", weights_only=True)
+            payload["config"].pop("learning_rate_end", None)
+            torch.save(payload, legacy_ckpt)
+            legacy_loaded = DQNAgent.load(legacy_ckpt)
+            self.assertIsNone(legacy_loaded.config.learning_rate_end)
+            np.testing.assert_allclose(
+                legacy_loaded.q_values(sample_obs), agent.q_values(sample_obs)
+            )
 
 
 if __name__ == "__main__":

@@ -168,3 +168,34 @@ Following `PROJECT_PLAN.md`, the team adopted the custom deterministic Gymnasium
 - The ten final runs used `--lr 1e-3`, seeds 0–4 in both regimes, and 300,000 ticks per run. Each final test used the model with the highest score on the 50 dev courses.
 - Each model ran on the four final suites with 50 courses each. Dev logs are in `results/dev/` and final logs are in `results/eval/`. Saved models are in the local `checkpoints/` folder.
 - On new nominal courses, survival was 522.3 ± 404.5 ticks for Nominal PPO and 526.5 ± 427.2 for Varied PPO. These are means and sample standard deviations across training seeds.
+
+---
+
+## 10. DQN Tuning & Official 10-Run Results (2026-12-09)
+
+- **Alignment & Hyperparameter Stabilization (`agents/dqn.py`, `train_dqn.py`, `seed=5` on frozen `dev` suite, `300,000` ticks):**
+  - Switched `train_dqn.py` dev checkpoint evaluation to `eval.evaluate_dev_checkpoint` / `load_dev_suite` (now scoring `best.pt` on the identical frozen filtered `dev` courses as `train_ppo.py`), logged `sampler_seed`, and exposed `--tau` (Polyak soft updates) and `--lr-end` (linear LR annealing).
+  - Controlled `seed=5` tuning results (`runs/dqn_tune/`, excluded from official seeds `0–4`):
+    - `base` (`lr=3e-4`, `tau=1.0`, `target_update_interval=1000`): Nominal peak **`441.6`** @ `300k` (`last3_mean=198.3`, `521.6s`); Varied peak **`634.5`** @ `50k` (`final=494.7`, `last3_mean=214.6`, `792.1s`).
+    - `polyak_3e4` (`lr=3e-4 -> 5e-5`, `tau=0.005`): Nominal peak **`799.4`** @ `300k` (`last3_mean=350.1`, `585.9s`), but Varied stalled early (`399.3` @ `25k`, `76.9` final, `789.8s`), likely because decaying LR slowed adaptation across varied speed/gap distributions.
+    - `polyak_1e4` (`lr=1e-4 -> 2e-5`, `tau=0.005`): Nominal peaked at `200.6` @ `225k` (`192.2` final, `556.2s`), too slow within `300k` ticks.
+  - **Locked DQN config across both regimes:** `base` (`--lr 3e-4 --tau 1.0 --target-update-interval 1000 --num-threads 1`, `best.pt` selected on frozen `dev`).
+- **Official 2×2 Final Evaluation (`results/eval/*_eval.json`, `5` training seeds `0–4` × `50` courses per suite, matching `manifest_sha256` `8857b675...`):**
+
+| Algorithm / Regime | `held_out_nominal` (`1.00×`) | `speed_1.15x` | `speed_1.25x` | `held_out_sequences` (`1.00×`) | Sequences Crash Rate (`held_out` vs `seen`) |
+| --- | --- | --- | --- | --- | --- |
+| `random:0` (1 seed) | `24.8 ± 1.7` | `22.8 ± 4.8` | `20.5 ± 5.1` | `26.3 ± 6.6` | `1.000` vs `1.000` |
+| `heuristic` (`timing_policy`, 1 seed) | `392.0 ± 281.7` | `336.0 ± 205.8` | `247.7 ± 167.0` | `356.6 ± 284.9` | `0.080` vs `0.073` |
+| `dqn` Nominal (5 seeds) | **`540.1 ± 451.9`** (`0.028` cap) | `413.2 ± 291.5` | `320.2 ± 238.3` | **`476.2 ± 453.2`** (`0.020` cap) | `0.179` vs `0.050` |
+| `dqn` Varied (5 seeds) | `447.1 ± 306.9` (`0.040` cap) | `467.7 ± 256.0` | `407.3 ± 204.9` | `290.5 ± 113.0` (`0.004` cap) | `0.150` vs `0.035` |
+| `ppo` Nominal (5 seeds) | `522.3 ± 404.5` (`0.056` cap) | `491.9 ± 286.8` | `414.0 ± 229.5` | `462.0 ± 309.6` (`0.036` cap) | `0.122` vs `0.025` |
+| `ppo` Varied (5 seeds) | **`526.5 ± 427.2`** (`0.068` cap) | **`534.2 ± 246.5`** | **`480.2 ± 192.5`** | **`462.3 ± 453.5`** (`0.048` cap) | `0.126` vs `0.028` |
+
+*(5-seed entries report `mean ± sample std across training seeds 0–4`; single-seed baselines report `mean ± std across the 50 courses`. Held-out vs. seen crash rates are per-seed means across seeds `0–4`.)*
+
+- **Key Cross-Method Findings from the 2×2 Study:**
+  1. **Domain randomization protects against `1.15×`/`1.25×` speed shifts across both algorithms:** `Nominal DQN` loses **40.7%** from `1.00×` to `1.25×` (`540.1 → 320.2`), whereas `Varied DQN` loses only **8.9%** (`447.1 → 407.3`, peaking slightly higher at `1.15×`: `467.7`). Similarly, `Nominal PPO` drops **20.7%** (`522.3 → 414.0`) vs. `Varied PPO`'s **8.8%** drop (`526.5 → 480.2`).
+  2. **Generalization gap on unseen obstacle transitions (`held_out_sequences`):** Unlike `timing_policy` (`0.080` vs `0.073`), every learned RL group exhibits a **3.6×–4.9× higher crash rate on held-out pairs than on seen pairs** (`dqn` Nominal `0.179 vs 0.050`, `dqn` Varied `0.150 vs 0.035`, `ppo` Nominal `0.122 vs 0.025`, `ppo` Varied `0.126 vs 0.028`), dominated by `rock->glider`, `glider->soarer`, and `skimmer->thorn`. Training on Varied speed/gaps does **not** close the combinatorial sequence-generalization gap.
+  3. **Behavioral crash shift (`Varied` eliminates `late_jump` but induces `jumped_into_soarer`):** On `held_out_nominal` and `speed_1.25x` (`250` total episodes per regime), `Varied DQN` suffers only `2` `late_jump` crashes vs. `44`/`54` for `Nominal DQN`, because varied speed/gap exposure biases the policy toward earlier preventive jumps—shifting failures into `jumped_into_soarer` (`100` nominal, `97` at `1.25×`) and `second_obstacle_landing` (`111` at `1.25×`). `Varied PPO` exhibits the same `jumped_into_soarer` signature (`156` nominal, `142` at `1.25×`).
+  4. **High seed variance in both off-policy DQN and on-policy PPO:** Individual top seeds reach high survival (`dqn_nominal_seed0`: `1244.3`, `dqn_varied_seed0`: `971.9`, `ppo_nominal_seed4`: `1169.0`, `ppo_varied_seed0`: `1255.6`), while weaker seeds plateau around `194–344` ticks (`dqn` mean peak dev across seeds: `533.5` Nominal / `394.0` Varied).
+

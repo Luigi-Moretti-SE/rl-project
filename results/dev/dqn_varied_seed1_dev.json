@@ -1,0 +1,148 @@
+{
+  "algo": "dqn",
+  "regime": "varied",
+  "train_seed": 1,
+  "sampler_seed": 1026,
+  "total_timesteps": 300000,
+  "eval_interval": 25000,
+  "split": "dev",
+  "dev_episodes": 50,
+  "hyperparameters": {
+    "obs_dim": 11,
+    "n_actions": 3,
+    "hidden_dims": [
+      128,
+      128
+    ],
+    "learning_rate": 0.0003,
+    "learning_rate_end": null,
+    "gamma": 0.99,
+    "buffer_size": 100000,
+    "batch_size": 64,
+    "learning_starts": 2000,
+    "train_freq": 4,
+    "target_update_interval": 1000,
+    "tau": 1.0,
+    "max_grad_norm": 1.0,
+    "eps_start": 1.0,
+    "eps_end": 0.02,
+    "eps_decay_steps": 40000,
+    "double_dqn": true
+  },
+  "versions": {
+    "python": "3.12.7",
+    "numpy": "2.5.5",
+    "gymnasium": "1.4.0",
+    "torch": "2.15.0+cpu"
+  },
+  "best_checkpoint": "checkpoints\\dqn_varied_seed1\\best.pt",
+  "final_checkpoint": "checkpoints\\dqn_varied_seed1\\final.pt",
+  "wall_time_sec": 351.854,
+  "throughput_sps": 852.6,
+  "checkpoints": [
+    {
+      "step": 0,
+      "mean_survival_ticks": 37.5,
+      "std_survival_ticks": 21.03639702990985,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 0.44,
+      "wall_time_sec": 0.0
+    },
+    {
+      "step": 25000,
+      "mean_survival_ticks": 36.02,
+      "std_survival_ticks": 16.941652811930716,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 0.22,
+      "wall_time_sec": 42.268
+    },
+    {
+      "step": 50000,
+      "mean_survival_ticks": 100.42,
+      "std_survival_ticks": 206.86228172385606,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 2.86,
+      "wall_time_sec": 90.433
+    },
+    {
+      "step": 75000,
+      "mean_survival_ticks": 85.4,
+      "std_survival_ticks": 67.11005885856457,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 2.14,
+      "wall_time_sec": 157.109
+    },
+    {
+      "step": 100000,
+      "mean_survival_ticks": 91.94,
+      "std_survival_ticks": 74.75785176153741,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 2.32,
+      "wall_time_sec": 192.826
+    },
+    {
+      "step": 125000,
+      "mean_survival_ticks": 131.48,
+      "std_survival_ticks": 135.888077475546,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 3.92,
+      "wall_time_sec": 208.825
+    },
+    {
+      "step": 150000,
+      "mean_survival_ticks": 233.82,
+      "std_survival_ticks": 268.9665919775168,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 8.06,
+      "wall_time_sec": 227.482
+    },
+    {
+      "step": 175000,
+      "mean_survival_ticks": 391.72,
+      "std_survival_ticks": 372.0328501624554,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 14.98,
+      "wall_time_sec": 246.598
+    },
+    {
+      "step": 200000,
+      "mean_survival_ticks": 420.44,
+      "std_survival_ticks": 478.27946474838325,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 17.38,
+      "wall_time_sec": 270.281
+    },
+    {
+      "step": 225000,
+      "mean_survival_ticks": 166.28,
+      "std_survival_ticks": 143.9388814740479,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 5.32,
+      "wall_time_sec": 291.238
+    },
+    {
+      "step": 250000,
+      "mean_survival_ticks": 73.8,
+      "std_survival_ticks": 65.45593937909683,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 1.78,
+      "wall_time_sec": 310.863
+    },
+    {
+      "step": 275000,
+      "mean_survival_ticks": 86.66,
+      "std_survival_ticks": 70.12377913375747,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 2.24,
+      "wall_time_sec": 329.282
+    },
+    {
+      "step": 300000,
+      "mean_survival_ticks": 89.3,
+      "std_survival_ticks": 85.2793644441608,
+      "cap_reach_rate": 0.0,
+      "mean_cleared_obstacles": 2.3,
+      "wall_time_sec": 351.075
+    }
+  ]
+}
