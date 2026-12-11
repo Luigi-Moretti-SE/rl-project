@@ -199,3 +199,22 @@ Following `PROJECT_PLAN.md`, the team adopted the custom deterministic Gymnasium
   3. **Behavioral crash shift (`Varied` eliminates `late_jump` but induces `jumped_into_soarer`):** On `held_out_nominal` and `speed_1.25x` (`250` total episodes per regime), `Varied DQN` suffers only `2` `late_jump` crashes vs. `44`/`54` for `Nominal DQN`, because varied speed/gap exposure biases the policy toward earlier preventive jumps—shifting failures into `jumped_into_soarer` (`100` nominal, `97` at `1.25×`) and `second_obstacle_landing` (`111` at `1.25×`). `Varied PPO` exhibits the same `jumped_into_soarer` signature (`156` nominal, `142` at `1.25×`).
   4. **High seed variance in both off-policy DQN and on-policy PPO:** Individual top seeds reach high survival (`dqn_nominal_seed0`: `1244.3`, `dqn_varied_seed0`: `971.9`, `ppo_nominal_seed4`: `1169.0`, `ppo_varied_seed0`: `1255.6`), while weaker seeds plateau around `194–344` ticks (`dqn` mean peak dev across seeds: `533.5` Nominal / `394.0` Varied).
 
+---
+
+## 11. Final Plots, Training Visuals, Gameplay Replays & Extension Commit (2026-12-11)
+
+- **Chrome Extension Committed (`ee48a24` on `main`):** `export_extension.py`, `extension/`, and `tests/test_extension_export.py` (4/4 tests passing) were committed and pushed.
+- **Analytical Plots & Tables (`plot_results.py` → `results/plots/`, `results/summary_tables.json`, `results/SUMMARY.md`):**
+  - Generated 10 figures covering dev learning curves (`01`), per-seed grids (`02`), seed-5 DQN tuning ablation (`03`), survival vs. speed (`04`), suite & cap-rate comparisons (`05`), per-seed episode box/strip distributions (`06`), held-out vs. seen transition gap (`07`), crash-tag breakdown (`08`), 5×5 transition crash-rate heatmaps (`09`), and nominal-vs-shift tradeoffs (`10`).
+- **Training Screenshots & Simulator Gameplay Replays (`generate_visuals.py` → `results/training_screenshots/`, `results/gameplay/`):**
+  - Captured training stage progression (`01_training_stage_progression.png`: Step 0 → 50k → 300k Nominal → 300k Varied on frozen Seed 3000), a telemetry dashboard (`02_training_dashboard_telemetry.png`), and a real training CLI log snapshot (`03_training_cli_snapshot.png`).
+  - Captured a 6-panel hazard & fast-fall gameplay showcase (`01_gameplay_maneuvers_showcase.png`) plus 4 official matched-course failure replays (`.png` filmstrip + `.gif` + zoomed crash screenshot):
+    1. `Seed 3042 @ 1.25x` (`speed_1.25x`): `dqn_varied_seed0` (`1155t`) vs. `dqn_nominal_seed0` (`667t`, `late_jump` on `soarer->thorn`).
+    2. `Seed 3009 @ 1.00x` (`held_out_nominal`): `dqn_nominal_seed0` (`1285t`) vs. `dqn_varied_seed1` (`769t`, `jumped_into_soarer` on `rock->soarer`).
+    3. `Seed 9026 @ 1.00x` (`held_out_sequences`): `timing_policy` (`971t`) vs. `dqn_varied_seed0` (`286t`, `second_obstacle_landing` on held-out `rock->glider`).
+    4. `Seed 3017 @ 1.00x` (`held_out_nominal`): `dqn_nominal_seed0` (`1500t` cap) vs. `timing_policy` (`59t`, `late_jump` on `rock->thorn`).
+  - **Live Chrome Dino Browser Transfer Screenshots (`results/gameplay/browser_*.png`):**
+    - Saved 4 live Chrome Dino gameplay captures running the exported `dqn_varied_seed0` policy via the MV3 HUD (`browser_01_cactus_approach.png`, `browser_02_airborne_fastfall.png`, `browser_03_pterodactyl_night.png`, `browser_04_cactus_gameover.png`) plus the 2×2 composite slide figure (`browser_dino_live_gallery.png`).
+    - Observations from live browser runs: at `timeScale=2.12, runMargin=0.30` the agent reaches night mode (Score `368`, Speed `8.88`) and executes mid-air `DUCK` fast-falls (`timeScale=1.78, xOffset=62`, Score `248`), while tight cactus timings (`Score 120`, Speed `6.76`) illustrate the remaining sim-to-real timing sensitivity when transferring from discrete `DinoEnv` ticks to 60 FPS Chromium `Runner.instance_`.
+
+

@@ -1,0 +1,1391 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "configs": {
+    "dqn_nominal": {
+      "label": "DQN Nominal",
+      "algo": "dqn",
+      "regime": "nominal",
+      "dev_peak_mean": 533.452,
+      "dev_peak_std": 459.0301106899198,
+      "dev_peak_steps": {
+        "0": 275000,
+        "1": 175000,
+        "2": 150000,
+        "3": 250000,
+        "4": 275000
+      },
+      "wall_time_mean_sec": 552.0076,
+      "wall_time_std_sec": 117.24525737231336,
+      "throughput_mean_sps": 572.1,
+      "throughput_std_sps": 168.68664736724122,
+      "speed_125_drop_pct": 40.71791985425353,
+      "sequence_drop_pct": 11.833013648919847,
+      "suites": {
+        "held_out_nominal": {
+          "mean_survival_ticks": 540.116,
+          "std_survival_ticks": 451.85090403804656,
+          "per_seed_means": {
+            "0": 1244.32,
+            "1": 228.94,
+            "2": 289.6,
+            "3": 194.06,
+            "4": 743.66
+          },
+          "mean_cap_reach_rate": 0.028000000000000004,
+          "std_cap_reach_rate": 0.06260990336999411,
+          "mean_cleared_obstacles": 22.464,
+          "std_cleared_obstacles": 21.81586303587369,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 7,
+            "late_jump": 44,
+            "missed_duck": 42,
+            "jumped_into_soarer": 47,
+            "second_obstacle_landing": 74,
+            "other_collision": 36
+          }
+        },
+        "speed_1.15x": {
+          "mean_survival_ticks": 413.17600000000004,
+          "std_survival_ticks": 291.47813585241687,
+          "per_seed_means": {
+            "0": 871.0,
+            "1": 185.28,
+            "2": 324.0,
+            "3": 168.96,
+            "4": 516.64
+          },
+          "mean_cap_reach_rate": 0.0,
+          "std_cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 18.316,
+          "std_cleared_obstacles": 14.85202612440471,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 0,
+            "late_jump": 46,
+            "missed_duck": 26,
+            "jumped_into_soarer": 43,
+            "second_obstacle_landing": 90,
+            "other_collision": 45
+          }
+        },
+        "speed_1.25x": {
+          "mean_survival_ticks": 320.192,
+          "std_survival_ticks": 238.31922188526883,
+          "per_seed_means": {
+            "0": 719.38,
+            "1": 140.74,
+            "2": 228.84,
+            "3": 158.42,
+            "4": 353.58
+          },
+          "mean_cap_reach_rate": 0.0,
+          "std_cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 14.764000000000001,
+          "std_cleared_obstacles": 12.612481119906583,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 0,
+            "late_jump": 54,
+            "missed_duck": 18,
+            "jumped_into_soarer": 35,
+            "second_obstacle_landing": 88,
+            "other_collision": 55
+          }
+        },
+        "held_out_sequences": {
+          "mean_survival_ticks": 476.20400000000006,
+          "std_survival_ticks": 453.19724677010123,
+          "per_seed_means": {
+            "0": 1198.22,
+            "1": 223.42,
+            "2": 220.14,
+            "3": 97.54,
+            "4": 641.7
+          },
+          "mean_cap_reach_rate": 0.02,
+          "std_cap_reach_rate": 0.044721359549995794,
+          "mean_cleared_obstacles": 19.404,
+          "std_cleared_obstacles": 21.36903554211092,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 5,
+            "late_jump": 69,
+            "missed_duck": 65,
+            "jumped_into_soarer": 46,
+            "second_obstacle_landing": 41,
+            "other_collision": 24
+          },
+          "held_out_pair_crash_rate_mean": 0.17912170189772497,
+          "held_out_pair_crash_rate_std": 0.17499595302833534,
+          "seen_pair_crash_rate_mean": 0.04971570936323144,
+          "seen_pair_crash_rate_std": 0.02532057119032214,
+          "held_out_vs_seen_ratio": 3.602919563895414,
+          "by_pair_pooled": {
+            "rock->rock": {
+              "encountered": 537,
+              "crashed": 1,
+              "crash_rate": 0.00186219739292365,
+              "held_out": false
+            },
+            "rock->thorn": {
+              "encountered": 271,
+              "crashed": 21,
+              "crash_rate": 0.07749077490774908,
+              "held_out": false
+            },
+            "rock->skimmer": {
+              "encountered": 232,
+              "crashed": 1,
+              "crash_rate": 0.004310344827586207,
+              "held_out": false
+            },
+            "rock->glider": {
+              "encountered": 885,
+              "crashed": 78,
+              "crash_rate": 0.08813559322033898,
+              "held_out": true
+            },
+            "rock->soarer": {
+              "encountered": 69,
+              "crashed": 7,
+              "crash_rate": 0.10144927536231885,
+              "held_out": false
+            },
+            "thorn->rock": {
+              "encountered": 792,
+              "crashed": 4,
+              "crash_rate": 0.005050505050505051,
+              "held_out": true
+            },
+            "thorn->thorn": {
+              "encountered": 48,
+              "crashed": 3,
+              "crash_rate": 0.0625,
+              "held_out": false
+            },
+            "thorn->skimmer": {
+              "encountered": 37,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "thorn->glider": {
+              "encountered": 27,
+              "crashed": 5,
+              "crash_rate": 0.18518518518518517,
+              "held_out": false
+            },
+            "thorn->soarer": {
+              "encountered": 13,
+              "crashed": 1,
+              "crash_rate": 0.07692307692307693,
+              "held_out": false
+            },
+            "skimmer->rock": {
+              "encountered": 68,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->thorn": {
+              "encountered": 384,
+              "crashed": 34,
+              "crash_rate": 0.08854166666666667,
+              "held_out": true
+            },
+            "skimmer->skimmer": {
+              "encountered": 43,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->glider": {
+              "encountered": 22,
+              "crashed": 4,
+              "crash_rate": 0.18181818181818182,
+              "held_out": false
+            },
+            "skimmer->soarer": {
+              "encountered": 6,
+              "crashed": 1,
+              "crash_rate": 0.16666666666666666,
+              "held_out": false
+            },
+            "glider->rock": {
+              "encountered": 312,
+              "crashed": 1,
+              "crash_rate": 0.003205128205128205,
+              "held_out": false
+            },
+            "glider->thorn": {
+              "encountered": 137,
+              "crashed": 14,
+              "crash_rate": 0.10218978102189781,
+              "held_out": false
+            },
+            "glider->skimmer": {
+              "encountered": 133,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->glider": {
+              "encountered": 43,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->soarer": {
+              "encountered": 352,
+              "crashed": 32,
+              "crash_rate": 0.09090909090909091,
+              "held_out": true
+            },
+            "soarer->rock": {
+              "encountered": 221,
+              "crashed": 1,
+              "crash_rate": 0.004524886877828055,
+              "held_out": false
+            },
+            "soarer->thorn": {
+              "encountered": 89,
+              "crashed": 10,
+              "crash_rate": 0.11235955056179775,
+              "held_out": false
+            },
+            "soarer->skimmer": {
+              "encountered": 70,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->glider": {
+              "encountered": 37,
+              "crashed": 3,
+              "crash_rate": 0.08108108108108109,
+              "held_out": false
+            },
+            "soarer->soarer": {
+              "encountered": 18,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            }
+          }
+        }
+      }
+    },
+    "dqn_varied": {
+      "label": "DQN Varied",
+      "algo": "dqn",
+      "regime": "varied",
+      "dev_peak_mean": 393.98,
+      "dev_peak_std": 283.0913820659329,
+      "dev_peak_steps": {
+        "0": 300000,
+        "1": 200000,
+        "2": 175000,
+        "3": 150000,
+        "4": 300000
+      },
+      "wall_time_mean_sec": 299.7612,
+      "wall_time_std_sec": 52.64269945301057,
+      "throughput_mean_sps": 1024.54,
+      "throughput_std_sps": 169.13499933485085,
+      "speed_125_drop_pct": 8.913362439164038,
+      "sequence_drop_pct": 35.034354423131965,
+      "suites": {
+        "held_out_nominal": {
+          "mean_survival_ticks": 447.104,
+          "std_survival_ticks": 306.8561286335992,
+          "per_seed_means": {
+            "0": 971.92,
+            "1": 450.88,
+            "2": 240.44,
+            "3": 228.4,
+            "4": 343.88
+          },
+          "mean_cap_reach_rate": 0.039999999999999994,
+          "std_cap_reach_rate": 0.07874007874011812,
+          "mean_cleared_obstacles": 18.163999999999998,
+          "std_cleared_obstacles": 14.765753621132921,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 10,
+            "late_jump": 2,
+            "missed_duck": 10,
+            "jumped_into_soarer": 100,
+            "second_obstacle_landing": 64,
+            "other_collision": 64
+          }
+        },
+        "speed_1.15x": {
+          "mean_survival_ticks": 467.67600000000004,
+          "std_survival_ticks": 256.0196091708602,
+          "per_seed_means": {
+            "0": 843.26,
+            "1": 582.46,
+            "2": 284.6,
+            "3": 197.38,
+            "4": 430.68
+          },
+          "mean_cap_reach_rate": 0.0,
+          "std_cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 21.344,
+          "std_cleared_obstacles": 13.374777755162887,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 0,
+            "late_jump": 3,
+            "missed_duck": 11,
+            "jumped_into_soarer": 103,
+            "second_obstacle_landing": 104,
+            "other_collision": 29
+          }
+        },
+        "speed_1.25x": {
+          "mean_survival_ticks": 407.252,
+          "std_survival_ticks": 204.90759946863858,
+          "per_seed_means": {
+            "0": 698.12,
+            "1": 482.68,
+            "2": 245.1,
+            "3": 181.64,
+            "4": 428.72
+          },
+          "mean_cap_reach_rate": 0.0,
+          "std_cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 19.467999999999996,
+          "std_cleared_obstacles": 11.204682949552833,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 0,
+            "late_jump": 2,
+            "missed_duck": 10,
+            "jumped_into_soarer": 97,
+            "second_obstacle_landing": 111,
+            "other_collision": 30
+          }
+        },
+        "held_out_sequences": {
+          "mean_survival_ticks": 290.46400000000006,
+          "std_survival_ticks": 112.9698662475972,
+          "per_seed_means": {
+            "0": 480.1,
+            "1": 298.76,
+            "2": 253.0,
+            "3": 229.46,
+            "4": 191.0
+          },
+          "mean_cap_reach_rate": 0.004,
+          "std_cap_reach_rate": 0.00894427190999916,
+          "mean_cleared_obstacles": 10.612,
+          "std_cleared_obstacles": 5.018139097314861,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 1,
+            "late_jump": 7,
+            "missed_duck": 18,
+            "jumped_into_soarer": 94,
+            "second_obstacle_landing": 57,
+            "other_collision": 73
+          },
+          "held_out_pair_crash_rate_mean": 0.15047218914127844,
+          "held_out_pair_crash_rate_std": 0.050571068930788304,
+          "seen_pair_crash_rate_mean": 0.03451469659906888,
+          "seen_pair_crash_rate_std": 0.019091102166365163,
+          "held_out_vs_seen_ratio": 4.359655566125932,
+          "by_pair_pooled": {
+            "rock->rock": {
+              "encountered": 335,
+              "crashed": 4,
+              "crash_rate": 0.011940298507462687,
+              "held_out": false
+            },
+            "rock->thorn": {
+              "encountered": 155,
+              "crashed": 3,
+              "crash_rate": 0.01935483870967742,
+              "held_out": false
+            },
+            "rock->skimmer": {
+              "encountered": 120,
+              "crashed": 1,
+              "crash_rate": 0.008333333333333333,
+              "held_out": false
+            },
+            "rock->glider": {
+              "encountered": 503,
+              "crashed": 101,
+              "crash_rate": 0.20079522862823063,
+              "held_out": true
+            },
+            "rock->soarer": {
+              "encountered": 38,
+              "crashed": 13,
+              "crash_rate": 0.34210526315789475,
+              "held_out": false
+            },
+            "thorn->rock": {
+              "encountered": 464,
+              "crashed": 8,
+              "crash_rate": 0.017241379310344827,
+              "held_out": true
+            },
+            "thorn->thorn": {
+              "encountered": 36,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "thorn->skimmer": {
+              "encountered": 20,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "thorn->glider": {
+              "encountered": 16,
+              "crashed": 5,
+              "crash_rate": 0.3125,
+              "held_out": false
+            },
+            "thorn->soarer": {
+              "encountered": 5,
+              "crashed": 2,
+              "crash_rate": 0.4,
+              "held_out": false
+            },
+            "skimmer->rock": {
+              "encountered": 42,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->thorn": {
+              "encountered": 194,
+              "crashed": 3,
+              "crash_rate": 0.015463917525773196,
+              "held_out": true
+            },
+            "skimmer->skimmer": {
+              "encountered": 28,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->glider": {
+              "encountered": 14,
+              "crashed": 2,
+              "crash_rate": 0.14285714285714285,
+              "held_out": false
+            },
+            "skimmer->soarer": {
+              "encountered": 8,
+              "crashed": 2,
+              "crash_rate": 0.25,
+              "held_out": false
+            },
+            "glider->rock": {
+              "encountered": 165,
+              "crashed": 2,
+              "crash_rate": 0.012121212121212121,
+              "held_out": false
+            },
+            "glider->thorn": {
+              "encountered": 69,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->skimmer": {
+              "encountered": 84,
+              "crashed": 1,
+              "crash_rate": 0.011904761904761904,
+              "held_out": false
+            },
+            "glider->glider": {
+              "encountered": 20,
+              "crashed": 3,
+              "crash_rate": 0.15,
+              "held_out": false
+            },
+            "glider->soarer": {
+              "encountered": 175,
+              "crashed": 67,
+              "crash_rate": 0.38285714285714284,
+              "held_out": true
+            },
+            "soarer->rock": {
+              "encountered": 86,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->thorn": {
+              "encountered": 24,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->skimmer": {
+              "encountered": 27,
+              "crashed": 1,
+              "crash_rate": 0.037037037037037035,
+              "held_out": false
+            },
+            "soarer->glider": {
+              "encountered": 20,
+              "crashed": 1,
+              "crash_rate": 0.05,
+              "held_out": false
+            },
+            "soarer->soarer": {
+              "encountered": 4,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            }
+          }
+        }
+      }
+    },
+    "ppo_nominal": {
+      "label": "PPO Nominal",
+      "algo": "ppo",
+      "regime": "nominal",
+      "dev_peak_mean": 553.092,
+      "dev_peak_std": 450.92194060613195,
+      "dev_peak_steps": {
+        "0": 175000,
+        "1": 275000,
+        "2": 300000,
+        "3": 225000,
+        "4": 225000
+      },
+      "wall_time_mean_sec": 47.486599999999996,
+      "wall_time_std_sec": 2.3805066267498596,
+      "throughput_mean_sps": 6329.660000000001,
+      "throughput_std_sps": 301.36826807081053,
+      "speed_125_drop_pct": 20.727579076357504,
+      "sequence_drop_pct": 11.54246764187792,
+      "suites": {
+        "held_out_nominal": {
+          "mean_survival_ticks": 522.28,
+          "std_survival_ticks": 404.4572343276851,
+          "per_seed_means": {
+            "0": 252.82,
+            "1": 248.02,
+            "2": 674.54,
+            "3": 267.06,
+            "4": 1168.96
+          },
+          "mean_cap_reach_rate": 0.05600000000000001,
+          "std_cap_reach_rate": 0.12521980673998823,
+          "mean_cleared_obstacles": 21.716,
+          "std_cleared_obstacles": 19.99311581519999,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 14,
+            "late_jump": 5,
+            "missed_duck": 23,
+            "jumped_into_soarer": 102,
+            "second_obstacle_landing": 49,
+            "other_collision": 57
+          }
+        },
+        "speed_1.15x": {
+          "mean_survival_ticks": 491.85599999999994,
+          "std_survival_ticks": 286.82696400443245,
+          "per_seed_means": {
+            "0": 338.9,
+            "1": 352.02,
+            "2": 575.12,
+            "3": 237.98,
+            "4": 955.26
+          },
+          "mean_cap_reach_rate": 0.0,
+          "std_cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 22.32,
+          "std_cleared_obstacles": 15.193571008818171,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 0,
+            "late_jump": 3,
+            "missed_duck": 15,
+            "jumped_into_soarer": 98,
+            "second_obstacle_landing": 85,
+            "other_collision": 49
+          }
+        },
+        "speed_1.25x": {
+          "mean_survival_ticks": 414.024,
+          "std_survival_ticks": 229.49273469981574,
+          "per_seed_means": {
+            "0": 304.7,
+            "1": 323.82,
+            "2": 471.24,
+            "3": 187.54,
+            "4": 782.82
+          },
+          "mean_cap_reach_rate": 0.0,
+          "std_cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 19.564,
+          "std_cleared_obstacles": 12.590277201078615,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 0,
+            "late_jump": 1,
+            "missed_duck": 19,
+            "jumped_into_soarer": 99,
+            "second_obstacle_landing": 90,
+            "other_collision": 41
+          }
+        },
+        "held_out_sequences": {
+          "mean_survival_ticks": 461.996,
+          "std_survival_ticks": 309.5704977545503,
+          "per_seed_means": {
+            "0": 233.82,
+            "1": 279.98,
+            "2": 712.64,
+            "3": 208.16,
+            "4": 875.38
+          },
+          "mean_cap_reach_rate": 0.036,
+          "std_cap_reach_rate": 0.08049844718999243,
+          "mean_cleared_obstacles": 18.704,
+          "std_cleared_obstacles": 14.904424846333388,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 9,
+            "late_jump": 1,
+            "missed_duck": 50,
+            "jumped_into_soarer": 86,
+            "second_obstacle_landing": 43,
+            "other_collision": 61
+          },
+          "held_out_pair_crash_rate_mean": 0.1215989731753401,
+          "held_out_pair_crash_rate_std": 0.08454229216145122,
+          "seen_pair_crash_rate_mean": 0.024708759397660436,
+          "seen_pair_crash_rate_std": 0.012404394475221276,
+          "held_out_vs_seen_ratio": 4.921290106813448,
+          "by_pair_pooled": {
+            "rock->rock": {
+              "encountered": 537,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "rock->thorn": {
+              "encountered": 273,
+              "crashed": 4,
+              "crash_rate": 0.014652014652014652,
+              "held_out": false
+            },
+            "rock->skimmer": {
+              "encountered": 215,
+              "crashed": 1,
+              "crash_rate": 0.004651162790697674,
+              "held_out": false
+            },
+            "rock->glider": {
+              "encountered": 870,
+              "crashed": 97,
+              "crash_rate": 0.11149425287356322,
+              "held_out": true
+            },
+            "rock->soarer": {
+              "encountered": 69,
+              "crashed": 9,
+              "crash_rate": 0.13043478260869565,
+              "held_out": false
+            },
+            "thorn->rock": {
+              "encountered": 801,
+              "crashed": 2,
+              "crash_rate": 0.0024968789013732834,
+              "held_out": true
+            },
+            "thorn->thorn": {
+              "encountered": 48,
+              "crashed": 1,
+              "crash_rate": 0.020833333333333332,
+              "held_out": false
+            },
+            "thorn->skimmer": {
+              "encountered": 35,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "thorn->glider": {
+              "encountered": 30,
+              "crashed": 5,
+              "crash_rate": 0.16666666666666666,
+              "held_out": false
+            },
+            "thorn->soarer": {
+              "encountered": 9,
+              "crashed": 2,
+              "crash_rate": 0.2222222222222222,
+              "held_out": false
+            },
+            "skimmer->rock": {
+              "encountered": 66,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->thorn": {
+              "encountered": 356,
+              "crashed": 8,
+              "crash_rate": 0.02247191011235955,
+              "held_out": true
+            },
+            "skimmer->skimmer": {
+              "encountered": 45,
+              "crashed": 2,
+              "crash_rate": 0.044444444444444446,
+              "held_out": false
+            },
+            "skimmer->glider": {
+              "encountered": 18,
+              "crashed": 2,
+              "crash_rate": 0.1111111111111111,
+              "held_out": false
+            },
+            "skimmer->soarer": {
+              "encountered": 6,
+              "crashed": 2,
+              "crash_rate": 0.3333333333333333,
+              "held_out": false
+            },
+            "glider->rock": {
+              "encountered": 314,
+              "crashed": 2,
+              "crash_rate": 0.006369426751592357,
+              "held_out": false
+            },
+            "glider->thorn": {
+              "encountered": 128,
+              "crashed": 2,
+              "crash_rate": 0.015625,
+              "held_out": false
+            },
+            "glider->skimmer": {
+              "encountered": 126,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->glider": {
+              "encountered": 52,
+              "crashed": 5,
+              "crash_rate": 0.09615384615384616,
+              "held_out": false
+            },
+            "glider->soarer": {
+              "encountered": 315,
+              "crashed": 63,
+              "crash_rate": 0.2,
+              "held_out": true
+            },
+            "soarer->rock": {
+              "encountered": 180,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->thorn": {
+              "encountered": 64,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->skimmer": {
+              "encountered": 63,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->glider": {
+              "encountered": 28,
+              "crashed": 2,
+              "crash_rate": 0.07142857142857142,
+              "held_out": false
+            },
+            "soarer->soarer": {
+              "encountered": 19,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            }
+          }
+        }
+      }
+    },
+    "ppo_varied": {
+      "label": "PPO Varied",
+      "algo": "ppo",
+      "regime": "varied",
+      "dev_peak_mean": 513.9399999999999,
+      "dev_peak_std": 432.0592725541253,
+      "dev_peak_steps": {
+        "0": 175000,
+        "1": 275000,
+        "2": 300000,
+        "3": 250000,
+        "4": 100000
+      },
+      "wall_time_mean_sec": 50.1246,
+      "wall_time_std_sec": 4.562777257329137,
+      "throughput_mean_sps": 6021.5599999999995,
+      "throughput_std_sps": 501.61747178502475,
+      "speed_125_drop_pct": 8.78361951071265,
+      "sequence_drop_pct": 12.185078255584266,
+      "suites": {
+        "held_out_nominal": {
+          "mean_survival_ticks": 526.48,
+          "std_survival_ticks": 427.1570706426384,
+          "per_seed_means": {
+            "0": 1255.62,
+            "1": 250.5,
+            "2": 564.44,
+            "3": 281.96,
+            "4": 279.88
+          },
+          "mean_cap_reach_rate": 0.068,
+          "std_cap_reach_rate": 0.12132600710482483,
+          "mean_cleared_obstacles": 22.136000000000003,
+          "std_cleared_obstacles": 21.071779231949066,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 17,
+            "late_jump": 0,
+            "missed_duck": 0,
+            "jumped_into_soarer": 156,
+            "second_obstacle_landing": 42,
+            "other_collision": 35
+          }
+        },
+        "speed_1.15x": {
+          "mean_survival_ticks": 534.228,
+          "std_survival_ticks": 246.535802105901,
+          "per_seed_means": {
+            "0": 910.62,
+            "1": 342.28,
+            "2": 661.18,
+            "3": 379.96,
+            "4": 377.1
+          },
+          "mean_cap_reach_rate": 0.004,
+          "std_cap_reach_rate": 0.00894427190999916,
+          "mean_cleared_obstacles": 24.712,
+          "std_cleared_obstacles": 13.305477067734174,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 1,
+            "late_jump": 0,
+            "missed_duck": 0,
+            "jumped_into_soarer": 146,
+            "second_obstacle_landing": 86,
+            "other_collision": 17
+          }
+        },
+        "speed_1.25x": {
+          "mean_survival_ticks": 480.23600000000005,
+          "std_survival_ticks": 192.48770734776807,
+          "per_seed_means": {
+            "0": 753.38,
+            "1": 301.36,
+            "2": 609.14,
+            "3": 375.08,
+            "4": 362.22
+          },
+          "mean_cap_reach_rate": 0.0,
+          "std_cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 23.184,
+          "std_cleared_obstacles": 10.741223394008712,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 0,
+            "late_jump": 0,
+            "missed_duck": 0,
+            "jumped_into_soarer": 142,
+            "second_obstacle_landing": 98,
+            "other_collision": 10
+          }
+        },
+        "held_out_sequences": {
+          "mean_survival_ticks": 462.328,
+          "std_survival_ticks": 453.53263423925733,
+          "per_seed_means": {
+            "0": 1269.22,
+            "1": 225.78,
+            "2": 202.58,
+            "3": 302.92,
+            "4": 311.14
+          },
+          "mean_cap_reach_rate": 0.048,
+          "std_cap_reach_rate": 0.10733126291998991,
+          "mean_cleared_obstacles": 19.02,
+          "std_cleared_obstacles": 22.24369124043939,
+          "outcome_counts_pooled_250": {
+            "survived_to_cap": 12,
+            "late_jump": 9,
+            "missed_duck": 0,
+            "jumped_into_soarer": 132,
+            "second_obstacle_landing": 25,
+            "other_collision": 72
+          },
+          "held_out_pair_crash_rate_mean": 0.12612230400493726,
+          "held_out_pair_crash_rate_std": 0.06921456189229604,
+          "seen_pair_crash_rate_mean": 0.02839309113371456,
+          "seen_pair_crash_rate_std": 0.01740844018229345,
+          "held_out_vs_seen_ratio": 4.442006804084003,
+          "by_pair_pooled": {
+            "rock->rock": {
+              "encountered": 530,
+              "crashed": 1,
+              "crash_rate": 0.0018867924528301887,
+              "held_out": false
+            },
+            "rock->thorn": {
+              "encountered": 272,
+              "crashed": 5,
+              "crash_rate": 0.01838235294117647,
+              "held_out": false
+            },
+            "rock->skimmer": {
+              "encountered": 223,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "rock->glider": {
+              "encountered": 862,
+              "crashed": 59,
+              "crash_rate": 0.06844547563805105,
+              "held_out": true
+            },
+            "rock->soarer": {
+              "encountered": 69,
+              "crashed": 17,
+              "crash_rate": 0.2463768115942029,
+              "held_out": false
+            },
+            "thorn->rock": {
+              "encountered": 813,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": true
+            },
+            "thorn->thorn": {
+              "encountered": 52,
+              "crashed": 2,
+              "crash_rate": 0.038461538461538464,
+              "held_out": false
+            },
+            "thorn->skimmer": {
+              "encountered": 41,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "thorn->glider": {
+              "encountered": 27,
+              "crashed": 5,
+              "crash_rate": 0.18518518518518517,
+              "held_out": false
+            },
+            "thorn->soarer": {
+              "encountered": 11,
+              "crashed": 4,
+              "crash_rate": 0.36363636363636365,
+              "held_out": false
+            },
+            "skimmer->rock": {
+              "encountered": 71,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->thorn": {
+              "encountered": 374,
+              "crashed": 10,
+              "crash_rate": 0.026737967914438502,
+              "held_out": true
+            },
+            "skimmer->skimmer": {
+              "encountered": 45,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->glider": {
+              "encountered": 23,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->soarer": {
+              "encountered": 8,
+              "crashed": 3,
+              "crash_rate": 0.375,
+              "held_out": false
+            },
+            "glider->rock": {
+              "encountered": 300,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->thorn": {
+              "encountered": 144,
+              "crashed": 4,
+              "crash_rate": 0.027777777777777776,
+              "held_out": false
+            },
+            "glider->skimmer": {
+              "encountered": 136,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->glider": {
+              "encountered": 54,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->soarer": {
+              "encountered": 346,
+              "crashed": 92,
+              "crash_rate": 0.2658959537572254,
+              "held_out": true
+            },
+            "soarer->rock": {
+              "encountered": 172,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->thorn": {
+              "encountered": 57,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->skimmer": {
+              "encountered": 67,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->glider": {
+              "encountered": 28,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->soarer": {
+              "encountered": 18,
+              "crashed": 1,
+              "crash_rate": 0.05555555555555555,
+              "held_out": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "baselines": {
+    "heuristic": {
+      "suites": {
+        "held_out_nominal": {
+          "mean_survival_ticks": 392.02,
+          "std_survival_ticks": 281.6581964012409,
+          "cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 14.6,
+          "outcome_counts_50": {
+            "survived_to_cap": 0,
+            "late_jump": 46,
+            "missed_duck": 0,
+            "jumped_into_soarer": 0,
+            "second_obstacle_landing": 4,
+            "other_collision": 0
+          }
+        },
+        "speed_1.15x": {
+          "mean_survival_ticks": 336.02,
+          "std_survival_ticks": 205.78478952536798,
+          "cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 13.86,
+          "outcome_counts_50": {
+            "survived_to_cap": 0,
+            "late_jump": 41,
+            "missed_duck": 0,
+            "jumped_into_soarer": 0,
+            "second_obstacle_landing": 9,
+            "other_collision": 0
+          }
+        },
+        "speed_1.25x": {
+          "mean_survival_ticks": 247.74,
+          "std_survival_ticks": 166.95985265925458,
+          "cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 10.56,
+          "outcome_counts_50": {
+            "survived_to_cap": 0,
+            "late_jump": 36,
+            "missed_duck": 0,
+            "jumped_into_soarer": 1,
+            "second_obstacle_landing": 13,
+            "other_collision": 0
+          }
+        },
+        "held_out_sequences": {
+          "mean_survival_ticks": 356.6,
+          "std_survival_ticks": 284.8931729613751,
+          "cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 13.18,
+          "outcome_counts_50": {
+            "survived_to_cap": 0,
+            "late_jump": 44,
+            "missed_duck": 0,
+            "jumped_into_soarer": 0,
+            "second_obstacle_landing": 6,
+            "other_collision": 0
+          },
+          "held_out_pair_crash_rate": 0.07973421926910298,
+          "seen_pair_crash_rate": 0.07262569832402235,
+          "by_pair": {
+            "glider->glider": {
+              "encountered": 8,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->rock": {
+              "encountered": 54,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->skimmer": {
+              "encountered": 19,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "glider->soarer": {
+              "encountered": 48,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": true
+            },
+            "glider->thorn": {
+              "encountered": 21,
+              "crashed": 8,
+              "crash_rate": 0.38095238095238093,
+              "held_out": false
+            },
+            "rock->glider": {
+              "encountered": 114,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": true
+            },
+            "rock->rock": {
+              "encountered": 86,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "rock->skimmer": {
+              "encountered": 33,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "rock->soarer": {
+              "encountered": 8,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "rock->thorn": {
+              "encountered": 40,
+              "crashed": 10,
+              "crash_rate": 0.25,
+              "held_out": false
+            },
+            "skimmer->glider": {
+              "encountered": 3,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->rock": {
+              "encountered": 8,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->skimmer": {
+              "encountered": 6,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "skimmer->thorn": {
+              "encountered": 54,
+              "crashed": 23,
+              "crash_rate": 0.42592592592592593,
+              "held_out": true
+            },
+            "soarer->glider": {
+              "encountered": 10,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->rock": {
+              "encountered": 34,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->skimmer": {
+              "encountered": 8,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->soarer": {
+              "encountered": 2,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "soarer->thorn": {
+              "encountered": 9,
+              "crashed": 5,
+              "crash_rate": 0.5555555555555556,
+              "held_out": false
+            },
+            "thorn->glider": {
+              "encountered": 1,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "thorn->rock": {
+              "encountered": 85,
+              "crashed": 1,
+              "crash_rate": 0.011764705882352941,
+              "held_out": true
+            },
+            "thorn->skimmer": {
+              "encountered": 3,
+              "crashed": 0,
+              "crash_rate": 0.0,
+              "held_out": false
+            },
+            "thorn->thorn": {
+              "encountered": 5,
+              "crashed": 3,
+              "crash_rate": 0.6,
+              "held_out": false
+            }
+          }
+        }
+      },
+      "dev_baseline": {
+        "step": 0,
+        "mean_survival_ticks": 412.96,
+        "std_survival_ticks": 307.1052562233346,
+        "cap_reach_rate": 0.0,
+        "mean_cleared_obstacles": 15.68,
+        "wall_time_sec": 0.0
+      }
+    },
+    "random": {
+      "suites": {
+        "held_out_nominal": {
+          "mean_survival_ticks": 24.84,
+          "std_survival_ticks": 1.665653025092561,
+          "cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 0.0,
+          "outcome_counts_50": {
+            "survived_to_cap": 0,
+            "late_jump": 11,
+            "missed_duck": 3,
+            "jumped_into_soarer": 3,
+            "second_obstacle_landing": 0,
+            "other_collision": 33
+          }
+        },
+        "speed_1.15x": {
+          "mean_survival_ticks": 22.8,
+          "std_survival_ticks": 4.8083261120685235,
+          "cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 0.02,
+          "outcome_counts_50": {
+            "survived_to_cap": 0,
+            "late_jump": 12,
+            "missed_duck": 4,
+            "jumped_into_soarer": 2,
+            "second_obstacle_landing": 0,
+            "other_collision": 32
+          }
+        },
+        "speed_1.25x": {
+          "mean_survival_ticks": 20.5,
+          "std_survival_ticks": 5.135172830587107,
+          "cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 0.04,
+          "outcome_counts_50": {
+            "survived_to_cap": 0,
+            "late_jump": 10,
+            "missed_duck": 2,
+            "jumped_into_soarer": 3,
+            "second_obstacle_landing": 0,
+            "other_collision": 35
+          }
+        },
+        "held_out_sequences": {
+          "mean_survival_ticks": 26.26,
+          "std_survival_ticks": 6.620604202034735,
+          "cap_reach_rate": 0.0,
+          "mean_cleared_obstacles": 0.04,
+          "outcome_counts_50": {
+            "survived_to_cap": 0,
+            "late_jump": 9,
+            "missed_duck": 5,
+            "jumped_into_soarer": 5,
+            "second_obstacle_landing": 0,
+            "other_collision": 31
+          },
+          "held_out_pair_crash_rate": 1.0,
+          "seen_pair_crash_rate": 1.0,
+          "by_pair": {
+            "glider->skimmer": {
+              "encountered": 1,
+              "crashed": 1,
+              "crash_rate": 1.0,
+              "held_out": false
+            },
+            "thorn->rock": {
+              "encountered": 1,
+              "crashed": 1,
+              "crash_rate": 1.0,
+              "held_out": true
+            }
+          }
+        }
+      },
+      "dev_baseline": {
+        "step": 0,
+        "mean_survival_ticks": 26.56,
+        "std_survival_ticks": 7.233698915492681,
+        "cap_reach_rate": 0.0,
+        "mean_cleared_obstacles": 0.04,
+        "wall_time_sec": 0.0
+      }
+    }
+  }
+}
