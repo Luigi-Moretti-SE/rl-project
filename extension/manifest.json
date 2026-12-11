@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Dino RL Agent",
+  "version": "1.0.0",
+  "description": "Run exported PyTorch DQN policies live on browser Chrome Dino with a sim-to-real HUD.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Dino RL Agent"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://chromedino.com/*",
+        "*://*.chromedino.com/*",
+        "*://elgoog.im/dinosaur-game/*",
+        "*://elgoog.im/t-rex/*",
+        "*://trex-runner.com/*",
+        "*://*.trex-runner.com/*",
+        "*://dino-chrome.com/*",
+        "*://*.dino-chrome.com/*",
+        "*://dinorunner.com/*",
+        "*://*.dinorunner.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["models.js", "adapter.js", "agent.js"],
+      "world": "MAIN",
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "*://chromedino.com/*",
+        "*://*.chromedino.com/*",
+        "*://elgoog.im/dinosaur-game/*",
+        "*://elgoog.im/t-rex/*",
+        "*://trex-runner.com/*",
+        "*://*.trex-runner.com/*",
+        "*://dino-chrome.com/*",
+        "*://*.dino-chrome.com/*",
+        "*://dinorunner.com/*",
+        "*://*.dinorunner.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["bridge.js"],
+      "world": "ISOLATED",
+      "run_at": "document_idle"
+    }
+  ]
+}

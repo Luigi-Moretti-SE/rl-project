@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Dino RL Agent</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <header class="header">
+        <h1>Dino RL Agent</h1>
+        <span class="status-pill" id="runnerStatus">Checking tab...</span>
+      </header>
+
+      <section class="panel" id="controlsPanel">
+        <label class="field-label" for="policySelect">Policy</label>
+        <select id="policySelect"></select>
+
+        <div class="btn-row">
+          <button class="primary" id="toggleBtn" type="button">Start Bot</button>
+          <button id="resetStatsBtn" type="button">Reset Stats</button>
+        </div>
+
+        <div class="metrics">
+          <div><span class="muted">Score</span><strong id="scoreVal">-</strong></div>
+          <div><span class="muted">Best</span><strong id="bestVal">-</strong></div>
+          <div><span class="muted">Avg</span><strong id="avgVal">-</strong></div>
+          <div><span class="muted">Action</span><strong id="actionVal">-</strong></div>
+        </div>
+      </section>
+
+      <section class="empty-note" id="emptyNote" hidden>
+        Open a supported Chrome Dino page to control the bot, or launch one below.
+        Tip: use the in-page HUD (<strong>Shift+B</strong>) to tune <code>timeScale</code> live.
+      </section>
+
+      <footer class="links">
+        <span class="field-label">Launch Dino in browser</span>
+        <div class="btn-row">
+          <button id="openChromeDinoBtn" type="button">chromedino.com</button>
+          <button id="openElgoogBtn" type="button">elgoog.im</button>
+        </div>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
